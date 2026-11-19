@@ -393,26 +393,6 @@ permalink: /classical.js
     "#resources h2": "Reading & Reference Archive",
     '#resources a[href="design.html"] .card-kicker': "Design",
     '#resources a[href="design.html"] .link-value': "Explore motion and read the code",
-    '#resources a[href="resources.html#world-analysis"] .card-kicker':
-      "Politics, Economics & Geopolitics",
-    '#resources a[href="resources.html#world-analysis"] .link-value':
-      "Power, institutions, and the global economy",
-    '#resources a[href="resources.html#business-industry"] .card-kicker': "Business & Industry",
-    '#resources a[href="resources.html#business-industry"] .link-value':
-      "Companies, competition, and industry structures",
-    '#resources a[href="resources.html#research-technology"] .card-kicker': "Research & Technology",
-    '#resources a[href="resources.html#research-technology"] .link-value':
-      "Research and technology trends",
-    '#resources a[href="resources.html#culture-entertainment"] .card-kicker':
-      "Culture & Entertainment",
-    '#resources a[href="resources.html#culture-entertainment"] .link-value':
-      "Works, culture, and entertainment industries",
-    '#resources a[href="resources.html#relationships-romance"] .card-kicker':
-      "Society & Relationships",
-    '#resources a[href="resources.html#relationships-romance"] .link-value':
-      "Care, intimacy, relationships, and society",
-    '#resources a[href="resources.html#podcasts"] .card-kicker': "Podcasts",
-    '#resources a[href="resources.html#podcasts"] .link-value': "Ideas for listening on the move",
     '#resources a[href="resource-archive.html"] .card-kicker': "Primary Sources & Research Archive",
     '#resources a[href="resource-archive.html"] .link-value':
       "Data, sources, research planning, and presentations",
