@@ -11,22 +11,29 @@ permalink: /site.css
 
 :root {
   color-scheme: light;
-  --paper: #faf6ec;
-  --wash: #fbeada;
+  --paper: #f9edda;
+  --wash: #fcead3;
+  --texture: url("/assets/paper.svg?v=2");
   --ink: #30394a;
   --secondary: #53657b;
-  --rule: #e0d7c5;
-  --link: #a34627;
+  --rule: #d9cab1;
+  --link: #a34425;
   --apricot: #f1a46e;
-  --navy: #203859;
+  --navy: #203653;
   --gutter: clamp(1.25rem, 5vw, 3.5rem);
 }
 
 * { box-sizing: border-box; }
-html { scroll-padding-top: 5.5rem; }
+html { scroll-padding-top: 5.5rem; background-color: var(--paper); }
+/* 本文では同じ紙目を抑え、細かい文字を読みやすくする。 */
+body, #about::after {
+  background: var(--paper) var(--texture);
+  background-blend-mode: soft-light;
+}
+.top, #about { background: var(--wash) var(--texture); }
 body {
+  min-height: 100vh;
   margin: 0;
-  background: var(--paper);
   color: var(--ink);
   font: 1rem/1.85 "Yusei Magic", "Hiragino Sans", "Yu Gothic", sans-serif;
   overflow-wrap: anywhere;
@@ -72,8 +79,7 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
   margin-inline: auto;
 }
 .top {
-  background: var(--paper);
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px solid #73522f26;
   position: sticky;
   top: 0;
   z-index: 1;
@@ -155,11 +161,10 @@ main { padding-block: 3.25rem 4rem; }
 #about {
   position: relative;
   isolation: isolate;
-  background: var(--wash) url("/assets/paper.svg");
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: center;
-  min-height: clamp(28rem, 35.5vw, 38rem);
+  min-height: clamp(28rem, 35vw, 37.5rem);
   padding-block: 2.5rem;
   padding-inline: max(var(--gutter), (100% - var(--page-width)) / 2);
 }
@@ -167,10 +172,9 @@ main { padding-block: 3.25rem 4rem; }
   content: "";
   position: absolute;
   inset: auto 0 -1px;
-  height: clamp(.875rem, 2.15vw, 2.375rem);
-  background: var(--paper);
-  -webkit-mask: url("/assets/paper-edge.svg") center / 100% 100% no-repeat;
-  mask: url("/assets/paper-edge.svg") center / 100% 100% no-repeat;
+  height: clamp(1rem, 2vw, 2rem);
+  -webkit-mask: url("/assets/paper-edge.svg?v=2") center / 100% 100% no-repeat;
+  mask: url("/assets/paper-edge.svg?v=2") center / 100% 100% no-repeat;
   pointer-events: none;
 }
 .vision {
@@ -183,11 +187,10 @@ main { padding-block: 3.25rem 4rem; }
   display: block;
   position: absolute;
   right: max(-3vw, 50% - 55rem);
-  top: 49%;
+  top: 48%;
   transform: translateY(-50%);
-  width: min(57%, 59rem);
+  width: min(58%, 60rem);
   height: auto;
-  filter: brightness(1.045);
 }
 .intro { width: min(49%, 32rem); }
 #about h1 { font-size: clamp(2rem, 3.5vw, 3.125rem); line-height: 1.25; }

@@ -111,7 +111,7 @@ figure + figure { margin-top: 2rem; }
   align-items: flex-end;
   cursor: zoom-in;
 }
-.figure-link img { width: 100%; height: auto; }
+.figure-link img { width: 100%; height: auto; mix-blend-mode: multiply; }
 .figure-link span { display: inline-flex; align-items: center; min-height: 2rem; font-size: .875rem; }
 figcaption { margin-top: 0; line-height: 1.55; text-align: left; }
 [aria-labelledby="materials"] li {
@@ -147,7 +147,7 @@ pre {
   padding: 1.25rem 1.5rem;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  background: #f2ebdd;
+  background: #f1e1c6;
   font-family: inherit;
   font-size: .875rem;
   line-height: 1.65;
