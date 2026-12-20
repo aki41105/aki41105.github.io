@@ -17,13 +17,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&amp;display=swap" />
-    <link rel="stylesheet" href="site.css?v=20261221" />
+    <link rel="stylesheet" href="site.css?v=20261221-2" />
   </head>
   <body class="homepage">
     <header class="top">
       <div class="top-in">
         <a class="home" href="#about"><img src="assets/mamekon-wave.webp" width="150" height="158" alt="ホーム" /></a>
         <nav aria-label="ページ内">
+          <a href="#news"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#news"></use></svg>お知らせ</a>
           <a href="#publications"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#publications"></use></svg>業績</a>
           <a href="#education"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#education"></use></svg>学歴</a>
           <a href="#experience"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#experience"></use></svg>経験</a>
@@ -75,17 +76,18 @@
             <div class="venue">28th ACM International Conference on Multimodal Interaction (ICMI 2026)</div>
             <div class="plinks">
               <a href="icmi2026.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#project"></use></svg>解説</a>
+              <a href="https://dl.acm.org/doi/10.1145/3776574.3831184" aria-label="ACM Digital Library (ICMI 2026)"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#publications"></use></svg>ACM DL</a>
               <a href="https://arxiv.org/abs/2608.18401"><img class="icon" src="assets/arxiv-icon.svg" alt="" width="16" height="16" />arXiv</a>
               <a href="https://github.com/aki41105/research-ICMI_2026_Multimodal-Rapport-Estimation-in-Real-World-HRI"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg>Code</a>
             </div>
           </li>
           <li class="pub" id="publication-hai-2026">
-            <img class="venue-mark" src="assets/marks/hai2026.webp" alt="" width="360" height="180" loading="lazy" />
             <div class="title">Examining the Relationship between User Closing Behavior and Rapport in Real-World Human-Robot Interaction</div>
             <div class="authors"><strong class="me">Akihiro Sakuramoto</strong>, Takato Hayashi, Ryo Miyoshi, Yuki Okafuji, Shogo Okada</div>
             <div class="venue">14th International Conference on Human-Agent Interaction (HAI 2026), Poster</div>
             <div class="plinks">
               <a href="hai2026.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#project"></use></svg>解説</a>
+              <a href="https://dl.acm.org/doi/10.1145/3841580.3845665" aria-label="ACM Digital Library (HAI 2026)"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#publications"></use></svg>ACM DL</a>
               <a href="https://github.com/aki41105/research-HAI_2026_User-Closing-Behavior-and-Rapport-in-Real-World-Human-Robot-Interaction"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg>Code</a>
             </div>
           </li>
@@ -121,33 +123,28 @@
         <h2><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#experience"></use></svg>経験</h2>
         <h3>インターンシップ</h3>
         <ul class="plain timeline">
-          <li class="row has-mark">
-            <img class="mark location" src="assets/marks/nissan-night-building.webp" alt="" width="256" height="342" loading="lazy" />
+          <li class="row">
             <span class="when">2025年9月</span>
-            <span class="what">日産自動車株式会社　自動運転・先進運転支援の性能実験（5日間）<span class="aside">（<a href="gallery-nissan.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#photos"></use></svg>写真</a>）</span></span>
+            <span class="what">日産自動車株式会社　自動運転・先進運転支援の性能実験（5日間）</span>
           </li>
-          <li class="row has-mark">
-            <img class="mark location" src="assets/marks/fuji-internship-building.webp" alt="" width="256" height="192" loading="lazy" />
+          <li class="row">
             <span class="when">2025年8月 – 9月</span>
-            <span class="what">株式会社FUJI　はんだ印刷の不良の AI 画像判定（3週間）<span class="aside">（<a href="gallery-fuji.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#photos"></use></svg>写真</a>）</span></span>
+            <span class="what">株式会社FUJI　はんだ印刷の不良の AI 画像判定（3週間）</span>
           </li>
-          <li class="row has-mark">
-            <img class="mark location" src="assets/marks/naist-sign-gate.webp" alt="" width="256" height="192" loading="lazy" />
+          <li class="row">
             <span class="when">2024年2月 – 3月</span>
-            <span class="what">奈良先端科学技術大学院大学 ロボットラーニング研究室　強化学習によるロボット操作（約4週間）<span class="aside">（<a href="gallery-naist.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#photos"></use></svg>写真</a>）</span></span>
+            <span class="what">奈良先端科学技術大学院大学 ロボットラーニング研究室　強化学習によるロボット操作（約4週間）</span>
           </li>
         </ul>
         <h3>その他</h3>
         <ul class="plain timeline">
-          <li class="row has-mark">
-            <img class="mark location" src="assets/marks/robocon-2023-field.webp" alt="" width="256" height="144" loading="lazy" />
+          <li class="row">
             <span class="when">2023年</span>
-            <span class="what">NHK学生ロボコン2023 本選出場（富山大学ロボコンプロジェクト、制御を担当）<span class="aside">（<a href="gallery-robocon.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#photos"></use></svg>写真</a>）</span></span>
+            <span class="what">NHK学生ロボコン2023 本選出場（富山大学ロボコンプロジェクト、制御を担当）</span>
           </li>
-          <li class="row has-mark">
-            <img class="mark location" src="assets/marks/wsj-2019-05.webp" alt="" width="256" height="192" loading="lazy" />
+          <li class="row">
             <span class="when">2019年8月</span>
-            <span class="what">第24回世界スカウトジャンボリー（米国）参加<span class="aside">（<a href="gallery-wsj-2019.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#photos"></use></svg>写真</a>）</span></span>
+            <span class="what">第24回世界スカウトジャンボリー（米国）参加</span>
           </li>
         </ul>
       </section>

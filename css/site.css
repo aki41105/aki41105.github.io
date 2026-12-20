@@ -211,15 +211,22 @@ main > section + section > :not(h2) { grid-column: 2; }
 }
 
 /* 業績 */
-.venue-mark {
-  float: right;
-  width: 6.5rem;
-  height: 3.75rem;
-  object-fit: contain;
-  margin: .125rem 0 .5rem 1.5rem;
+.pub {
+  display: grid;
+  grid-template-columns: clamp(6.5rem, 10vw, 8rem) minmax(0, 1fr);
+  column-gap: 1.5rem;
 }
-.pub { display: flow-root; }
-.pub + .pub { margin-top: 1.375rem; padding-top: 1.375rem; border-top: 1px solid var(--rule); }
+.pub > div { grid-column: 2; }
+.venue-mark {
+  grid-area: 1 / 1 / 4 / 2;
+  width: 100%;
+  height: auto;
+  max-height: 4.5rem;
+  object-fit: contain;
+  margin-top: .25rem;
+}
+.pub + .pub { margin-top: 2rem; }
+#publications ul + h3 { padding-top: 1.75rem; border-top: 1px solid var(--rule); }
 #publications h3 { color: var(--secondary); font-size: .9375rem; }
 .title { font: 600 1.25rem/1.45 var(--serif); text-wrap: balance; }
 .authors, .venue { font-size: .9375rem; line-height: 1.65; }
@@ -263,7 +270,6 @@ figcaption { font-size: .875rem; margin-top: .375rem; text-align: center; }
   .homepage nav, .links, .plinks, .authors, .venue, #publications h3 { font-size: 1rem; }
   .when { font-size: .9375rem; }
   .title { font-size: 1.375rem; }
-  .venue-mark { width: 8rem; height: 4.5rem; }
 }
 
 @media (max-width: 68rem) {
@@ -305,7 +311,8 @@ figcaption { font-size: .875rem; margin-top: .375rem; text-align: center; }
   .row.has-mark { grid-template-columns: 4rem minmax(0, 1fr); column-gap: .875rem; }
   .mark { width: 4rem; height: 2.75rem; align-self: start; margin-top: .375rem; }
   .timeline .row { padding-left: 1.125rem; }
-  .venue-mark { float: none; display: block; width: 5.5rem; height: auto; max-height: 3.25rem; margin: 0 0 .75rem; object-position: left center; }
+  .pub { display: block; }
+  .venue-mark { display: block; width: 5.5rem; max-height: 3.25rem; margin: 0 0 .75rem; object-position: left center; }
   .when { margin-bottom: .125rem; }
   #news .row { grid-template-columns: 5.25rem minmax(0, 1fr); column-gap: .625rem; }
   .title { font-size: 1.125rem; }
@@ -314,6 +321,12 @@ figcaption { font-size: .875rem; margin-top: .375rem; text-align: center; }
 
 @media (max-width: 23rem) {
   .top nav a:not([lang]) .icon { display: none; }
+  .homepage .top nav:lang(en) {
+    width: calc(100% + 1rem);
+    margin-inline: -.5rem;
+    column-gap: .25rem;
+    font-size: .8125rem;
+  }
   #news .row { grid-template-columns: 1fr; }
   #news .row + .row { margin-top: .875rem; }
 }
