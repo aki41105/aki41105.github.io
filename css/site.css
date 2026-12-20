@@ -108,8 +108,6 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
   background-size: 410% 410%;
 }
 .icon[data-icon="mail"]        { background-position: 1% 2.5%; }
-.icon[data-icon="scholar"]     { background-position: 33% 2.5%; }
-.icon[data-icon="researchmap"] { background-position: 66% 2.5%; }
 .icon[data-icon="github"]      { background-position: 99% 2.5%; }
 .icon[data-icon="orcid"]       { background-position: 1% 35%; }
 .icon[data-icon="linkedin"]    { background-position: 33% 35%; }
@@ -123,6 +121,18 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 .icon[data-icon="memberships"] { background-position: 33% 99.5%; }
 .icon[data-icon="project"]     { background-position: 65% 99.5%; }
 .icon[data-icon="lab"]         { background-size: 395% 395%; background-position: 99% 100%; }
+
+/* サービスのロゴは左から Google Scholar、researchmap、ACM。 */
+.icon[data-icon="scholar"],
+.icon[data-icon="researchmap"],
+.icon[data-icon="acm"] {
+  background-image: url("/assets/academic-icons.webp");
+  background-size: 315% auto;
+}
+.icon[data-icon="scholar"] { background-position: 1.4% top; }
+.icon[data-icon="researchmap"] { background-position: 51.5% center; }
+.icon[data-icon="acm"] { background-size: 365% auto; background-position: 96% 45%; }
+
 h2 .icon { width: 1.6em; height: 1.6em; margin: -.125em .28em -.125em 0; }
 .top .icon[data-icon] { width: 1.5em; height: 1.5em; margin-right: .23em; }
 .top .icon, .what .icon { width: 1.1em; height: 1.1em; vertical-align: -.18em; }
