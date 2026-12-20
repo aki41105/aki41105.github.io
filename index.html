@@ -22,124 +22,168 @@
   <body>
     <header class="top">
       <div class="top-in">
-        <a class="name" href="#about">櫻本 晃弘</a>
+        <a class="home" href="#about"><img src="assets/mamekon-wave.webp" width="150" height="158" alt="ホーム" /></a>
         <nav aria-label="ページ内">
-          <a href="#publications">業績</a>
-          <a href="#education">学歴</a>
-          <a href="#experience">経験</a>
-          <a href="#awards">受賞</a>
-          <a href="#contact">連絡先</a>
-          <a href="index-en.html" lang="en">English</a>
+          <a href="#publications"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#publications"></use></svg>業績</a>
+          <a href="#education"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#education"></use></svg>学歴</a>
+          <a href="#experience"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#experience"></use></svg>経験</a>
+          <a href="#awards"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#awards"></use></svg>受賞</a>
+          <a href="#contact"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#contact"></use></svg>連絡先</a>
+          <a href="index-en.html" lang="en"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#globe"></use></svg>English</a>
         </nav>
       </div>
     </header>
 
     <main>
-      <section id="about" style="padding-top: 0">
-        <h1>櫻本 晃弘<small>Akihiro Sakuramoto</small></h1>
+      <section id="about">
+        <h1>櫻本 晃弘<small lang="en">Akihiro Sakuramoto</small></h1>
         <p class="affil">北陸先端科学技術大学院大学 AI知性領域 博士前期課程</p>
-        <p>ヒューマンロボットインタラクション、社会的信号処理、マルチモーダルインタラクションを研究しています。実店舗の接客ロボットの対話を対象に、人とロボットの間のラポール（関係の質）の推定に取り組んでいます。</p>
+        <figure class="vision">
+          <img src="assets/mamekon-engawa.webp" width="1536" height="1024"
+               alt="お茶を手に縁側に座るおばあさんと、隣で顔を見上げる紺色のロボット「まめこん」" fetchpriority="high" />
+        </figure>
+        <p>ヒューマンロボットインタラクション、社会的信号処理、<span class="phrase">マルチモーダルインタラクション</span>を研究しています。</p>
         <div class="links">
-          <a href="mailto:s2510069@jaist.ac.jp">Email</a>
-          <a href="https://scholar.google.com/citations?user=QK0fPP0AAAAJ&amp;hl=ja">Google Scholar</a>
-          <a href="https://researchmap.jp/akihiro-sakuramoto">researchmap</a>
-          <a href="https://github.com/aki41105">GitHub</a>
-          <a href="https://orcid.org/0009-0006-7932-0219">ORCID</a>
-          <a href="https://www.linkedin.com/in/akihiro-sakuramoto-37024b328/">LinkedIn</a>
-          <a href="assets/cv.pdf">CV</a>
+          <a href="mailto:s2510069@jaist.ac.jp"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#mail"></use></svg>Email</a>
+          <a href="https://scholar.google.com/citations?user=QK0fPP0AAAAJ&amp;hl=ja"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#scholar"></use></svg>Google Scholar</a>
+          <a href="https://researchmap.jp/akihiro-sakuramoto"><img class="icon" src="assets/researchmap-icon.gif" alt="" width="16" height="16" />researchmap</a>
+          <a href="https://github.com/aki41105"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg>GitHub</a>
+          <a href="https://orcid.org/0009-0006-7932-0219"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#orcid"></use></svg>ORCID</a>
+          <a href="https://www.linkedin.com/in/akihiro-sakuramoto-37024b328/"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#linkedin"></use></svg>LinkedIn</a>
+          <a href="assets/cv.pdf"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#doc"></use></svg>CV</a>
         </div>
       </section>
 
       <section id="news">
-        <h2>お知らせ</h2>
+        <h2><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#news"></use></svg>お知らせ</h2>
         <ul class="plain">
           <li class="row"><span class="when">2026年11月</span><span class="what">HAI 2026（大阪）でポスター発表します。</span></li>
-          <li class="row"><span class="when">2026年8月</span><span class="what">ICMI 2026 の採択論文を <a href="https://arxiv.org/abs/2608.18401">arXiv</a> で公開しました。</span></li>
+          <li class="row"><span class="when">2026年8月</span><span class="what">ICMI 2026 の採択論文を <a href="https://arxiv.org/abs/2608.18401"><img class="icon" src="assets/arxiv-icon.svg" alt="" width="16" height="16" />arXiv</a> で公開しました。</span></li>
           <li class="row"><span class="when">2026年8月</span><span class="what">MIRU 2026 でポスター発表をしました。</span></li>
         </ul>
       </section>
 
       <section id="publications">
-        <h2>業績</h2>
+        <h2><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#publications"></use></svg>業績</h2>
         <h3>国際会議（査読あり）</h3>
         <ul class="plain">
           <li class="pub" id="publication-icmi-2026">
+            <img class="venue-mark" src="assets/marks/icmi2026.webp" alt="" width="360" height="116" loading="lazy" />
             <div class="title">Multimodal Rapport Estimation in Real-World HRI</div>
-            <div class="authors"><span class="me">Akihiro Sakuramoto</span>, Takato Hayashi, Ryo Miyoshi, Yuki Okafuji, Shogo Okada</div>
+            <div class="authors"><strong class="me">Akihiro Sakuramoto</strong>, Takato Hayashi, Ryo Miyoshi, Yuki Okafuji, Shogo Okada</div>
             <div class="venue">28th ACM International Conference on Multimodal Interaction (ICMI 2026)</div>
-            <div class="plinks"><a href="icmi2026.html">解説</a><a href="https://arxiv.org/abs/2608.18401">arXiv</a><a href="https://github.com/aki41105/research-ICMI_2026_Multimodal-Rapport-Estimation-in-Real-World-HRI">Code</a></div>
+            <div class="plinks">
+              <a href="icmi2026.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#project"></use></svg>解説</a>
+              <a href="https://arxiv.org/abs/2608.18401"><img class="icon" src="assets/arxiv-icon.svg" alt="" width="16" height="16" />arXiv</a>
+              <a href="https://github.com/aki41105/research-ICMI_2026_Multimodal-Rapport-Estimation-in-Real-World-HRI"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg>Code</a>
+            </div>
           </li>
           <li class="pub" id="publication-hai-2026">
+            <img class="venue-mark" src="assets/marks/hai2026.webp" alt="" width="360" height="180" loading="lazy" />
             <div class="title">Examining the Relationship between User Closing Behavior and Rapport in Real-World Human-Robot Interaction</div>
-            <div class="authors"><span class="me">Akihiro Sakuramoto</span>, Takato Hayashi, Ryo Miyoshi, Yuki Okafuji, Shogo Okada</div>
+            <div class="authors"><strong class="me">Akihiro Sakuramoto</strong>, Takato Hayashi, Ryo Miyoshi, Yuki Okafuji, Shogo Okada</div>
             <div class="venue">14th International Conference on Human-Agent Interaction (HAI 2026), Poster</div>
-            <div class="plinks"><a href="hai2026.html">解説</a><a href="https://github.com/aki41105/research-HAI_2026_User-Closing-Behavior-and-Rapport-in-Real-World-Human-Robot-Interaction">Code</a></div>
+            <div class="plinks">
+              <a href="hai2026.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#project"></use></svg>解説</a>
+              <a href="https://github.com/aki41105/research-HAI_2026_User-Closing-Behavior-and-Rapport-in-Real-World-Human-Robot-Interaction"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg>Code</a>
+            </div>
           </li>
         </ul>
         <h3>国内発表（査読なし）</h3>
         <ul class="plain">
           <li class="pub" id="publication-miru-2026">
+            <img class="venue-mark" src="assets/marks/miru2026.webp" alt="" width="360" height="270" loading="lazy" />
             <div class="title">実環境 HRI における対話の質評価に向けたマルチモーダル ラポール推定モデルの検討</div>
-            <div class="authors"><span class="me">櫻本晃弘</span>, 林貴斗, 三好遼, 岡藤勇希, 岡田将吾</div>
+            <div class="authors"><strong class="me">櫻本晃弘</strong>, 林貴斗, 三好遼, 岡藤勇希, 岡田将吾</div>
             <div class="venue">画像の認識・理解シンポジウム（MIRU 2026）, ポスター, 2026年8月</div>
           </li>
         </ul>
       </section>
 
       <section id="education">
-        <h2>学歴</h2>
-        <ul class="plain">
-          <li class="row"><span class="when">2025年4月 –</span><span class="what">北陸先端科学技術大学院大学 AI知性領域 博士前期課程（<a href="https://www.jaist.ac.jp/~okada-s/index.html">岡田研究室</a>）</span></li>
-          <li class="row"><span class="when">2021年4月 – 2025年3月</span><span class="what">富山大学 工学部 工学科 電気電子工学コース（<a href="gallery-toyama-university.html">写真</a>）</span></li>
+        <h2><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#education"></use></svg>学歴</h2>
+        <ul class="plain timeline">
+          <li class="row has-mark">
+            <img class="mark" src="assets/marks/jaist.webp" alt="" width="142" height="80" loading="lazy" />
+            <span class="when">2025年4月 –</span>
+            <span class="what">北陸先端科学技術大学院大学 AI知性領域 博士前期課程<span class="aside">（<a href="https://www.jaist.ac.jp/~okada-s/index.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#lab"></use></svg>岡田研究室</a>）</span></span>
+          </li>
+          <li class="row has-mark">
+            <img class="mark location" src="assets/marks/toyama-university-01.webp" alt="" width="256" height="342" loading="lazy" />
+            <span class="when">2021年4月 – 2025年3月</span>
+            <span class="what">富山大学 工学部 工学科 電気電子工学コース<span class="aside">（<a href="gallery-toyama-university.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#photos"></use></svg>写真</a>）</span></span>
+          </li>
         </ul>
       </section>
 
       <section id="experience">
-        <h2>経験</h2>
-        <h3>研究</h3>
-        <ul class="plain">
-          <li class="row"><span class="when">2025年10月 –</span><span class="what">サイバーエージェント AI Lab との共同研究<p>実店舗の接客ロボットの対話データを使った、対話の質の評価。</p></span></li>
-          <li class="row"><span class="when">2025年8月 – 2026年1月</span><span class="what">デジタルツイン技術による能登半島地震の教訓と伝承（<a href="gallery-nanao.html">写真</a>）<p>七尾市の一本杉商店街でのインタビュー調査と、デジタルツインを使った記録・伝承の検討。</p></span></li>
-          <li class="row"><span class="when">2023年10月 – 2025年3月</span><span class="what">富山大学 卒業研究<p>電磁波の観測データから震度・マグニチュードを予測する LSTM モデル。</p></span></li>
-        </ul>
+        <h2><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#experience"></use></svg>経験</h2>
         <h3>インターンシップ</h3>
-        <ul class="plain">
-          <li class="row"><span class="when">2025年9月</span><span class="what">日産自動車株式会社　自動運転・先進運転支援の性能実験（5日間）（<a href="gallery-nissan.html">写真</a>）</span></li>
-          <li class="row"><span class="when">2025年8月 – 9月</span><span class="what">株式会社FUJI　はんだ印刷の不良の AI 画像判定（3週間）（<a href="gallery-fuji.html">写真</a>）</span></li>
-          <li class="row"><span class="when">2024年2月 – 3月</span><span class="what">奈良先端科学技術大学院大学 ロボットラーニング研究室　強化学習によるロボット操作（約4週間）（<a href="gallery-naist.html">写真</a>）</span></li>
+        <ul class="plain timeline">
+          <li class="row has-mark">
+            <img class="mark location" src="assets/marks/nissan-night-building.webp" alt="" width="256" height="342" loading="lazy" />
+            <span class="when">2025年9月</span>
+            <span class="what">日産自動車株式会社　自動運転・先進運転支援の性能実験（5日間）<span class="aside">（<a href="gallery-nissan.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#photos"></use></svg>写真</a>）</span></span>
+          </li>
+          <li class="row has-mark">
+            <img class="mark location" src="assets/marks/fuji-internship-building.webp" alt="" width="256" height="192" loading="lazy" />
+            <span class="when">2025年8月 – 9月</span>
+            <span class="what">株式会社FUJI　はんだ印刷の不良の AI 画像判定（3週間）<span class="aside">（<a href="gallery-fuji.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#photos"></use></svg>写真</a>）</span></span>
+          </li>
+          <li class="row has-mark">
+            <img class="mark location" src="assets/marks/naist-sign-gate.webp" alt="" width="256" height="192" loading="lazy" />
+            <span class="when">2024年2月 – 3月</span>
+            <span class="what">奈良先端科学技術大学院大学 ロボットラーニング研究室　強化学習によるロボット操作（約4週間）<span class="aside">（<a href="gallery-naist.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#photos"></use></svg>写真</a>）</span></span>
+          </li>
         </ul>
         <h3>その他</h3>
-        <ul class="plain">
-          <li class="row"><span class="when">2023年</span><span class="what">NHK学生ロボコン2023 本選出場（富山大学ロボコンプロジェクト、制御を担当）（<a href="gallery-robocon.html">写真</a>）</span></li>
-          <li class="row"><span class="when">2019年8月</span><span class="what">第24回世界スカウトジャンボリー（米国）参加（<a href="gallery-wsj-2019.html">写真</a>）</span></li>
+        <ul class="plain timeline">
+          <li class="row has-mark">
+            <img class="mark location" src="assets/marks/robocon-2023-field.webp" alt="" width="256" height="144" loading="lazy" />
+            <span class="when">2023年</span>
+            <span class="what">NHK学生ロボコン2023 本選出場（富山大学ロボコンプロジェクト、制御を担当）<span class="aside">（<a href="gallery-robocon.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#photos"></use></svg>写真</a>）</span></span>
+          </li>
+          <li class="row has-mark">
+            <img class="mark location" src="assets/marks/wsj-2019-05.webp" alt="" width="256" height="192" loading="lazy" />
+            <span class="when">2019年8月</span>
+            <span class="what">第24回世界スカウトジャンボリー（米国）参加<span class="aside">（<a href="gallery-wsj-2019.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#photos"></use></svg>写真</a>）</span></span>
+          </li>
         </ul>
       </section>
 
       <section id="awards">
-        <h2>受賞・採択</h2>
+        <h2><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#awards"></use></svg>受賞・採択</h2>
         <ul class="plain">
-          <li class="row"><span class="when">2025 – 2026</span><span class="what">北陸先端科学技術大学院大学 学生給付奨学金</span></li>
+          <li class="row has-mark">
+            <img class="mark" src="assets/marks/jaist.webp" alt="" width="142" height="80" loading="lazy" />
+            <span class="when">2025 – 2026</span>
+            <span class="what">北陸先端科学技術大学院大学 学生給付奨学金</span>
+          </li>
         </ul>
       </section>
 
       <section id="memberships">
-        <h2>所属学会</h2>
+        <h2><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#memberships"></use></svg>所属学会</h2>
         <ul class="plain">
-          <li class="row"><span class="when">学生会員</span><span class="what">Association for Computing Machinery (ACM)</span></li>
+          <li class="row has-mark">
+            <img class="mark" src="assets/marks/acm.png" alt="" width="150" height="53" loading="lazy" />
+            <span class="when">学生会員</span>
+            <span class="what">Association for Computing Machinery (ACM)</span>
+          </li>
         </ul>
       </section>
 
       <section id="photos">
-        <h2>写真</h2>
+        <h2><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#photos"></use></svg>写真</h2>
         <div class="photos">
-          <a href="gallery-expo-osaka.html">大阪万博</a>
-          <a href="gallery-owara-kazenobon-2024.html">おわら風の盆</a>
-          <a href="gallery-library.html">図書館の風景</a>
+          <a href="gallery-expo-osaka.html"><img src="assets/expo-2025-osaka-12.webp" alt="" width="1100" height="1465" loading="lazy" />大阪万博</a>
+          <a href="gallery-owara-kazenobon-2024.html"><img src="assets/owara-kazenobon-2024-45.webp" alt="" width="1800" height="1350" loading="lazy" />おわら風の盆</a>
+          <a href="gallery-library.html"><img src="assets/library-2026-atrium-1.webp" alt="" width="1800" height="1012" loading="lazy" />図書館の風景</a>
         </div>
       </section>
 
       <section id="contact">
-        <h2>連絡先</h2>
+        <h2><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#contact"></use></svg>連絡先</h2>
         <p>s2510069 [at] jaist.ac.jp</p>
       </section>
     </main>

@@ -22,115 +22,159 @@
   <body>
     <header class="top">
       <div class="top-in">
-        <a class="name" href="#about">Akihiro Sakuramoto</a>
+        <a class="home" href="#about"><img src="assets/mamekon-wave.webp" width="150" height="158" alt="Home" /></a>
         <nav aria-label="On this page">
-          <a href="#publications">Publications</a>
-          <a href="#education">Education</a>
-          <a href="#experience">Experience</a>
-          <a href="#awards">Awards</a>
-          <a href="#contact">Contact</a>
-          <a href="./" lang="ja">日本語</a>
+          <a href="#publications"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#publications"></use></svg>Publications</a>
+          <a href="#education"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#education"></use></svg>Education</a>
+          <a href="#experience"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#experience"></use></svg>Experience</a>
+          <a href="#awards"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#awards"></use></svg>Awards</a>
+          <a href="#contact"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#contact"></use></svg>Contact</a>
+          <a href="./" lang="ja"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#globe"></use></svg>日本語</a>
         </nav>
       </div>
     </header>
 
     <main>
-      <section id="about" style="padding-top: 0">
-        <h1>Akihiro Sakuramoto<small>櫻本 晃弘</small></h1>
-        <p class="affil">Master's student, Area of Artificial Intelligence, Japan Advanced Institute of Science and Technology (JAIST)</p>
-        <p>I work on human-robot interaction, social signal processing, and multimodal interaction. My current research estimates rapport between people and service robots from real conversations recorded in stores.</p>
+      <section id="about">
+        <h1>Akihiro Sakuramoto<small lang="ja">櫻本 晃弘</small></h1>
+        <p class="affil">Master's student, Area of Artificial Intelligence, <span>Japan Advanced Institute of Science and Technology (JAIST)</span></p>
+        <figure class="vision">
+          <img src="assets/mamekon-engawa.webp" width="1536" height="1024"
+               alt="Mamekon, a small navy robot, looks up at an older woman holding tea as they sit together on a veranda." fetchpriority="high" />
+        </figure>
+        <p>I work on human-robot interaction, social signal processing, and multimodal interaction.</p>
         <div class="links">
-          <a href="mailto:s2510069@jaist.ac.jp">Email</a>
-          <a href="https://scholar.google.com/citations?user=QK0fPP0AAAAJ&amp;hl=en">Google Scholar</a>
-          <a href="https://researchmap.jp/akihiro-sakuramoto?lang=en">researchmap</a>
-          <a href="https://github.com/aki41105">GitHub</a>
-          <a href="https://orcid.org/0009-0006-7932-0219">ORCID</a>
-          <a href="https://www.linkedin.com/in/akihiro-sakuramoto-37024b328/">LinkedIn</a>
-          <a href="assets/cv.pdf">CV</a>
+          <a href="mailto:s2510069@jaist.ac.jp"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#mail"></use></svg>Email</a>
+          <a href="https://scholar.google.com/citations?user=QK0fPP0AAAAJ&amp;hl=en"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#scholar"></use></svg>Google Scholar</a>
+          <a href="https://researchmap.jp/akihiro-sakuramoto?lang=en"><img class="icon" src="assets/researchmap-icon.gif" alt="" width="16" height="16" />researchmap</a>
+          <a href="https://github.com/aki41105"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg>GitHub</a>
+          <a href="https://orcid.org/0009-0006-7932-0219"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#orcid"></use></svg>ORCID</a>
+          <a href="https://www.linkedin.com/in/akihiro-sakuramoto-37024b328/"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#linkedin"></use></svg>LinkedIn</a>
+          <a href="assets/cv.pdf"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#doc"></use></svg>CV</a>
         </div>
       </section>
 
       <section id="news">
-        <h2>News</h2>
+        <h2><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#news"></use></svg>News</h2>
         <ul class="plain">
           <li class="row"><span class="when">Nov 2026</span><span class="what">Poster presentation at HAI 2026 (Osaka).</span></li>
-          <li class="row"><span class="when">Aug 2026</span><span class="what">Our ICMI 2026 paper is on <a href="https://arxiv.org/abs/2608.18401">arXiv</a>.</span></li>
+          <li class="row"><span class="when">Aug 2026</span><span class="what">Our ICMI 2026 paper is on <a href="https://arxiv.org/abs/2608.18401"><img class="icon" src="assets/arxiv-icon.svg" alt="" width="16" height="16" />arXiv</a>.</span></li>
           <li class="row"><span class="when">Aug 2026</span><span class="what">Poster presentation at MIRU 2026.</span></li>
         </ul>
       </section>
 
       <section id="publications">
-        <h2>Publications</h2>
+        <h2><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#publications"></use></svg>Publications</h2>
         <h3>International conferences (peer-reviewed)</h3>
         <ul class="plain">
           <li class="pub" id="publication-icmi-2026">
+            <img class="venue-mark" src="assets/marks/icmi2026.webp" alt="" width="360" height="116" loading="lazy" />
             <div class="title">Multimodal Rapport Estimation in Real-World HRI</div>
-            <div class="authors"><span class="me">Akihiro Sakuramoto</span>, Takato Hayashi, Ryo Miyoshi, Yuki Okafuji, Shogo Okada</div>
+            <div class="authors"><strong class="me">Akihiro Sakuramoto</strong>, Takato Hayashi, Ryo Miyoshi, Yuki Okafuji, Shogo Okada</div>
             <div class="venue">28th ACM International Conference on Multimodal Interaction (ICMI 2026)</div>
-            <div class="plinks"><a href="icmi2026.html">Project page</a><a href="https://arxiv.org/abs/2608.18401">arXiv</a><a href="https://github.com/aki41105/research-ICMI_2026_Multimodal-Rapport-Estimation-in-Real-World-HRI">Code</a></div>
+            <div class="plinks">
+              <a href="icmi2026.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#project"></use></svg>Project page</a>
+              <a href="https://arxiv.org/abs/2608.18401"><img class="icon" src="assets/arxiv-icon.svg" alt="" width="16" height="16" />arXiv</a>
+              <a href="https://github.com/aki41105/research-ICMI_2026_Multimodal-Rapport-Estimation-in-Real-World-HRI"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg>Code</a>
+            </div>
           </li>
           <li class="pub" id="publication-hai-2026">
+            <img class="venue-mark" src="assets/marks/hai2026.webp" alt="" width="360" height="180" loading="lazy" />
             <div class="title">Examining the Relationship between User Closing Behavior and Rapport in Real-World Human-Robot Interaction</div>
-            <div class="authors"><span class="me">Akihiro Sakuramoto</span>, Takato Hayashi, Ryo Miyoshi, Yuki Okafuji, Shogo Okada</div>
+            <div class="authors"><strong class="me">Akihiro Sakuramoto</strong>, Takato Hayashi, Ryo Miyoshi, Yuki Okafuji, Shogo Okada</div>
             <div class="venue">14th International Conference on Human-Agent Interaction (HAI 2026), Poster</div>
-            <div class="plinks"><a href="hai2026.html">Project page</a><a href="https://github.com/aki41105/research-HAI_2026_User-Closing-Behavior-and-Rapport-in-Real-World-Human-Robot-Interaction">Code</a></div>
+            <div class="plinks">
+              <a href="hai2026.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#project"></use></svg>Project page</a>
+              <a href="https://github.com/aki41105/research-HAI_2026_User-Closing-Behavior-and-Rapport-in-Real-World-Human-Robot-Interaction"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg>Code</a>
+            </div>
           </li>
         </ul>
         <h3>Domestic conferences (non-reviewed)</h3>
         <ul class="plain">
           <li class="pub" id="publication-miru-2026">
+            <img class="venue-mark" src="assets/marks/miru2026.webp" alt="" width="360" height="270" loading="lazy" />
             <div class="title">Multimodal rapport estimation for evaluating conversation quality in real-world HRI (in Japanese)</div>
-            <div class="authors"><span class="me">Akihiro Sakuramoto</span>, Takato Hayashi, Ryo Miyoshi, Yuki Okafuji, Shogo Okada</div>
+            <div class="authors"><strong class="me">Akihiro Sakuramoto</strong>, Takato Hayashi, Ryo Miyoshi, Yuki Okafuji, Shogo Okada</div>
             <div class="venue">Meeting on Image Recognition and Understanding (MIRU 2026), Poster, Aug 2026</div>
           </li>
         </ul>
       </section>
 
       <section id="education">
-        <h2>Education</h2>
-        <ul class="plain">
-          <li class="row"><span class="when">Apr 2025 –</span><span class="what">M.S. program, Area of Artificial Intelligence, JAIST (<a href="https://www.jaist.ac.jp/~okada-s/index.html">Okada Lab</a>)</span></li>
-          <li class="row"><span class="when">Apr 2021 – Mar 2025</span><span class="what">B.E., Electrical and Electronic Engineering, University of Toyama</span></li>
+        <h2><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#education"></use></svg>Education</h2>
+        <ul class="plain timeline">
+          <li class="row has-mark">
+            <img class="mark" src="assets/marks/jaist.webp" alt="" width="142" height="80" loading="lazy" />
+            <span class="when">Apr 2025 –</span>
+            <span class="what">M.S. program, Area of Artificial Intelligence, JAIST (<a href="https://www.jaist.ac.jp/~okada-s/index.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#lab"></use></svg>Okada Lab</a>)</span>
+          </li>
+          <li class="row has-mark">
+            <img class="mark location" src="assets/marks/toyama-university-01.webp" alt="" width="256" height="342" loading="lazy" />
+            <span class="when">Apr 2021 – Mar 2025</span>
+            <span class="what">B.E., Electrical and Electronic Engineering, University of Toyama</span>
+          </li>
         </ul>
       </section>
 
       <section id="experience">
-        <h2>Experience</h2>
-        <h3>Research</h3>
-        <ul class="plain">
-          <li class="row"><span class="when">Oct 2025 –</span><span class="what">Joint research with CyberAgent AI Lab<p>Evaluating conversation quality with service-robot dialogue data collected in stores.</p></span></li>
-          <li class="row"><span class="when">Aug 2025 – Jan 2026</span><span class="what">Recording the lessons of the Noto Peninsula Earthquake with digital twins<p>Interviews at the Ipponsugi shopping street in Nanao, Ishikawa.</p></span></li>
-          <li class="row"><span class="when">Oct 2023 – Mar 2025</span><span class="what">Bachelor's thesis, University of Toyama<p>An LSTM model that predicts seismic intensity and magnitude from electromagnetic observations.</p></span></li>
-        </ul>
+        <h2><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#experience"></use></svg>Experience</h2>
         <h3>Internships</h3>
-        <ul class="plain">
-          <li class="row"><span class="when">Sep 2025</span><span class="what">Nissan Motor Co., Ltd. — AD/ADAS performance testing (5 days)</span></li>
-          <li class="row"><span class="when">Aug – Sep 2025</span><span class="what">FUJI Corporation — AI image inspection of solder printing defects (3 weeks)</span></li>
-          <li class="row"><span class="when">Feb – Mar 2024</span><span class="what">Robot Learning Lab, NAIST — robot manipulation with reinforcement learning (about 4 weeks)</span></li>
+        <ul class="plain timeline">
+          <li class="row has-mark">
+            <img class="mark location" src="assets/marks/nissan-night-building.webp" alt="" width="256" height="342" loading="lazy" />
+            <span class="when">Sep 2025</span>
+            <span class="what">Nissan Motor Co., Ltd. — AD/ADAS performance testing (5 days)</span>
+          </li>
+          <li class="row has-mark">
+            <img class="mark location" src="assets/marks/fuji-internship-building.webp" alt="" width="256" height="192" loading="lazy" />
+            <span class="when">Aug – Sep 2025</span>
+            <span class="what">FUJI Corporation — AI image inspection of solder printing defects (3 weeks)</span>
+          </li>
+          <li class="row has-mark">
+            <img class="mark location" src="assets/marks/naist-sign-gate.webp" alt="" width="256" height="192" loading="lazy" />
+            <span class="when">Feb – Mar 2024</span>
+            <span class="what">Robot Learning Lab, NAIST — robot manipulation with reinforcement learning (about 4 weeks)</span>
+          </li>
         </ul>
         <h3>Other</h3>
-        <ul class="plain">
-          <li class="row"><span class="when">2023</span><span class="what">NHK Student Robot Contest 2023, finalist (University of Toyama Robocon Project, robot control)</span></li>
-          <li class="row"><span class="when">Aug 2019</span><span class="what">24th World Scout Jamboree (USA)</span></li>
+        <ul class="plain timeline">
+          <li class="row has-mark">
+            <img class="mark location" src="assets/marks/robocon-2023-field.webp" alt="" width="256" height="144" loading="lazy" />
+            <span class="when">2023</span>
+            <span class="what">NHK Student Robot Contest 2023, finalist (University of Toyama Robocon Project, robot control)</span>
+          </li>
+          <li class="row has-mark">
+            <img class="mark location" src="assets/marks/wsj-2019-05.webp" alt="" width="256" height="192" loading="lazy" />
+            <span class="when">Aug 2019</span>
+            <span class="what">24th World Scout Jamboree (USA)</span>
+          </li>
         </ul>
       </section>
 
       <section id="awards">
-        <h2>Awards and scholarships</h2>
+        <h2><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#awards"></use></svg>Awards and scholarships</h2>
         <ul class="plain">
-          <li class="row"><span class="when">2025 – 2026</span><span class="what">JAIST Student Scholarship (grant)</span></li>
+          <li class="row has-mark">
+            <img class="mark" src="assets/marks/jaist.webp" alt="" width="142" height="80" loading="lazy" />
+            <span class="when">2025 – 2026</span>
+            <span class="what">JAIST Student Scholarship (grant)</span>
+          </li>
         </ul>
       </section>
 
       <section id="memberships">
-        <h2>Memberships</h2>
+        <h2><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#memberships"></use></svg>Memberships</h2>
         <ul class="plain">
-          <li class="row"><span class="when">Student member</span><span class="what">Association for Computing Machinery (ACM)</span></li>
+          <li class="row has-mark">
+            <img class="mark" src="assets/marks/acm.png" alt="" width="150" height="53" loading="lazy" />
+            <span class="when">Student member</span>
+            <span class="what">Association for Computing Machinery (ACM)</span>
+          </li>
         </ul>
       </section>
 
       <section id="contact">
-        <h2>Contact</h2>
+        <h2><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#contact"></use></svg>Contact</h2>
         <p>s2510069 [at] jaist.ac.jp</p>
       </section>
     </main>
