@@ -50,9 +50,7 @@ permalink: /classical.css
 .research-hero h1 {
   grid-column: 1;
   font-size: clamp(2rem, 3.4vw, 2.75rem);
-  line-height: 1.16;
-  font-weight: 500;
-  letter-spacing: -.015em;
+  line-height: 1.24;
 }
 .research-authors, .research-affiliations, .research-actions { grid-column: 1 / -1; }
 .research-authors {
@@ -149,8 +147,11 @@ pre {
   padding: 1.25rem 1.5rem;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  background: #f6f6f8;
-  font: .875rem/1.65 Menlo, Consolas, monospace;
+  background: #f4f8fb;
+  font-family: inherit;
+  font-size: .875rem;
+  line-height: 1.65;
+  border-left: .22rem solid var(--apricot);
 }
 [aria-labelledby="related"] ul {
   display: grid;

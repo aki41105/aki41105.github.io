@@ -2,15 +2,22 @@
 layout: null
 permalink: /site.css
 ---
+/* 英数・かなと、ホーム・解説・写真ページで使う文字を収録。 */
+@font-face {
+  font-family: "Yusei Magic";
+  src: url("/assets/fonts/yusei-magic.woff") format("woff");
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --paper: #fff;
-  --ink: #292936;
-  --secondary: #60606c;
-  --rule: #dcdbe0;
-  --link: #83472c;
-  --navy: #4c4c66;
-  --serif: Georgia, "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif;
+  --ink: #29384b;
+  --secondary: #53657b;
+  --rule: #dae4ec;
+  --link: #a34627;
+  --apricot: #f1a46e;
+  --navy: #203859;
   --gutter: clamp(1.25rem, 5vw, 3.5rem);
 }
 
@@ -20,15 +27,33 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 1rem/1.8 "Helvetica Neue", Arial, "Hiragino Sans", "Yu Gothic", Meiryo, "Noto Sans JP", sans-serif;
+  font: 1rem/1.85 "Yusei Magic", "Hiragino Sans", "Yu Gothic", sans-serif;
   overflow-wrap: anywhere;
   line-break: strict;
 }
 h1, h2, h3, p, ul, figure { margin: 0; }
-h1, h2 { color: var(--navy); font-family: var(--serif); font-weight: 600; }
+h1, h2 { color: var(--navy); font-weight: 400; }
 h1 { text-wrap: balance; font-size: clamp(1.6rem, 4vw, 2.25rem); line-height: 1.35; }
-h2 { display: flex; align-items: center; font-size: 1.5rem; line-height: 1.35; text-wrap: balance; }
-h3 { color: var(--navy); font-size: 1rem; line-height: 1.7; margin-bottom: .875rem; }
+h2 { display: flex; align-items: center; font-size: 1.625rem; line-height: 1.35; text-wrap: balance; }
+h2:lang(ja) { font-size: 1.8125rem; letter-spacing: .045em; }
+h2, main > h1, .photo-detail h1 {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  padding-bottom: .25em;
+}
+h2::after, main > h1::after, .photo-detail h1::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: min(100%, 6em);
+  height: .24em;
+  background: url("/assets/underline.svg") center / 100% 100% no-repeat;
+}
+.homepage h2::after { left: 1.45em; width: calc(100% - 1.32em); }
+.homepage section:nth-of-type(odd) h2::after { transform: scaleX(-1); }
+h3 { color: var(--navy); font-weight: 400; font-size: 1.0625rem; line-height: 1.7; margin-bottom: .875rem; }
 ul + h3 { margin-top: 2rem; }
 a {
   color: var(--link);
@@ -40,7 +65,10 @@ a:hover { text-decoration-color: currentColor; }
 a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 
 /* ページ上部 */
-.homepage { --page-width: 84rem; }
+.homepage {
+  --page-width: 84rem;
+  --item-columns: clamp(7.25rem, 10vw, 8rem) minmax(0, 1fr);
+}
 .top-in, main, footer, main > section + section {
   width: min(var(--page-width, 63rem), 100% - 2 * var(--gutter));
   margin-inline: auto;
@@ -67,7 +95,7 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
   text-decoration: none;
   white-space: nowrap;
 }
-.top a:hover { text-decoration: underline; }
+.top a:hover { text-decoration: underline .15em var(--apricot); }
 .home img { width: 2.875rem; height: auto; border-radius: 50%; }
 .icon {
   width: 1.25em;
@@ -76,7 +104,7 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
   vertical-align: -.25em;
   margin-right: .35em;
 }
-h2 .icon { width: .95em; height: .95em; margin-right: .45em; }
+h2 .icon { width: 1.24em; height: 1.24em; margin-right: .36em; }
 .top .icon, .what .icon { width: 1.1em; height: 1.1em; vertical-align: -.18em; }
 img.icon { width: 1.05em; height: 1.05em; object-fit: contain; vertical-align: -.15em; }
 .top nav {
@@ -86,7 +114,7 @@ img.icon { width: 1.05em; height: 1.05em; object-fit: contain; vertical-align: -
   gap: 0 clamp(1rem, 2.5vw, 1.875rem);
   font-size: .9375rem;
 }
-.top nav a:not([lang]) { color: var(--ink); }
+.top nav a:not([lang]) { color: var(--navy); }
 .top nav a[lang] { margin-left: .5rem; }
 
 /* 自己紹介とまめこん */
@@ -118,19 +146,21 @@ main { padding-block: 3.25rem 4rem; }
   height: auto;
 }
 .intro { width: min(49%, 32rem); }
-#about h1 { font-size: clamp(2.125rem, 3.65vw, 3.375rem); font-weight: 500; line-height: 1.2; }
-#about h1:lang(ja) { letter-spacing: .055em; font-weight: 600; }
+#about h1 { font-size: clamp(2rem, 3.5vw, 3.125rem); line-height: 1.25; }
+#about h1:lang(ja) { font-size: clamp(2.375rem, 4vw, 3.625rem); letter-spacing: .055em; }
 h1 small {
   display: block;
-  color: var(--secondary);
+  color: var(--link);
   font-size: clamp(1.125rem, 1.5vw, 1.4375rem);
   font-weight: 400;
   letter-spacing: normal;
   line-height: 1.4;
   margin-top: .375rem;
 }
-.affil { text-wrap: balance; margin-bottom: .875rem; font-weight: 500; }
+.affil { text-wrap: balance; margin-bottom: .875rem; color: var(--navy); }
 #about p { text-wrap: pretty; line-height: 1.9; }
+#about p:lang(ja) { text-wrap: balance; }
+.phrase:first-of-type { display: inline-block; }
 #about .affil { margin-block: 1.375rem .875rem; word-break: keep-all; line-height: 1.65; }
 .affil span { display: block; }
 .links, .plinks {
@@ -158,15 +188,15 @@ main > section + section {
   grid-template-columns: clamp(13.5rem, 20%, 16rem) minmax(0, 1fr);
   column-gap: 2.5rem;
   align-items: start;
-  padding-block: 2rem 2.25rem;
+  padding-block: 2.375rem 2.625rem;
   border-top: 1px solid var(--rule);
 }
 main > section + section > :not(h2) { grid-column: 2; }
 .plain { padding: 0; list-style: none; }
 .row {
   display: grid;
-  grid-template-columns: 10.75rem minmax(0, 1fr);
-  gap: 0 1.25rem;
+  grid-template-columns: var(--item-columns);
+  column-gap: 1.5rem;
   align-items: baseline;
 }
 .row + .row { margin-top: 1.125rem; }
@@ -175,11 +205,8 @@ main > section + section > :not(h2) { grid-column: 2; }
 #news .row + .row { margin-top: .5rem; }
 #news .what:lang(ja) { text-wrap: balance; }
 
-/* 経歴の各項目で写真と年月を並べる */
-.row.has-mark {
-  grid-template-columns: 6rem minmax(0, 1fr);
-  align-items: center;
-}
+/* 画像を添える行は、左にロゴや写真、右に年月と説明を並べる */
+.row.has-mark { align-items: center; }
 .mark {
   grid-area: 1 / 1 / 3 / 2;
   width: 5rem;
@@ -188,32 +215,12 @@ main > section + section > :not(h2) { grid-column: 2; }
   justify-self: center;
 }
 .location { object-fit: cover; }
-.timeline .row { position: relative; padding-left: 1.5rem; }
-.timeline .row + .row { margin-top: 1.75rem; }
-.timeline .row::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: .625rem;
-  width: .625rem;
-  height: .625rem;
-  background: var(--navy);
-  border-radius: 50%;
-}
-.timeline .row:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  left: calc(.3125rem - .5px);
-  top: 1.5rem;
-  bottom: -2.125rem;
-  width: 1px;
-  background: var(--navy);
-}
+.has-mark + .has-mark { margin-top: 1.75rem; }
 
 /* 業績 */
 .pub {
   display: grid;
-  grid-template-columns: clamp(6.5rem, 10vw, 8rem) minmax(0, 1fr);
+  grid-template-columns: var(--item-columns);
   column-gap: 1.5rem;
 }
 .pub > div { grid-column: 2; }
@@ -228,10 +235,13 @@ main > section + section > :not(h2) { grid-column: 2; }
 .pub + .pub { margin-top: 2rem; }
 #publications ul + h3 { padding-top: 1.75rem; border-top: 1px solid var(--rule); }
 #publications h3 { color: var(--secondary); font-size: .9375rem; }
-.title { font: 600 1.25rem/1.45 var(--serif); text-wrap: balance; }
+.title { font-size: 1.25rem; line-height: 1.45; color: var(--navy); text-wrap: balance; }
 .authors, .venue { font-size: .9375rem; line-height: 1.65; }
 .authors { margin-top: .375rem; color: var(--ink); }
-.me { font-weight: 700; }
+.me, .research-authors strong {
+  text-decoration: underline .14em var(--apricot);
+  text-underline-offset: .15em;
+}
 .plinks { margin-top: .5rem; }
 
 #awards, #memberships { align-items: center; }
@@ -280,7 +290,7 @@ figcaption { font-size: .875rem; margin-top: .375rem; text-align: center; }
 
 @media (max-width: 56rem) {
   main > section + section { display: block; }
-  h2 { margin-bottom: 1.125rem; }
+  h2 { margin-bottom: 1.5rem; }
   .top nav { font-size: .875rem; gap: 0 1rem; }
   .homepage .top nav:lang(en) a:not([lang]) .icon { display: none; }
 }
@@ -301,16 +311,16 @@ figcaption { font-size: .875rem; margin-top: .375rem; text-align: center; }
   .intro { width: auto; padding-top: .75rem; }
   #about .affil { margin-block: .875rem .625rem; }
   .links { margin-top: .75rem; }
-  #about h1 { font-size: clamp(1.8125rem, 9vw, 2rem); line-height: 1.3; }
+  #about h1 { font-size: clamp(1.625rem, 8.35vw, 2.25rem); }
+  #about h1:lang(ja) { font-size: clamp(2.125rem, 10vw, 2.625rem); }
   h1 small { font-size: 1.0625rem; }
   .links, .plinks { gap: 0 1rem; font-size: .875rem; }
   .links a, .plinks a { min-height: 2.625rem; }
   main > section + section { padding-block: 1.625rem 1.875rem; }
-  h2 { font-size: 1.375rem; }
+  h2, h2:lang(ja) { font-size: 1.5rem; }
   .row { grid-template-columns: 1fr; }
   .row.has-mark { grid-template-columns: 4rem minmax(0, 1fr); column-gap: .875rem; }
   .mark { width: 4rem; height: 2.75rem; align-self: start; margin-top: .375rem; }
-  .timeline .row { padding-left: 1.125rem; }
   .pub { display: block; }
   .venue-mark { display: block; width: 5.5rem; max-height: 3.25rem; margin: 0 0 .75rem; object-position: left center; }
   .when { margin-bottom: .125rem; }
