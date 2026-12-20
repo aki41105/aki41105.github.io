@@ -17,9 +17,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&amp;display=swap" />
-    <link rel="stylesheet" href="site.css?v=20261220" />
+    <link rel="stylesheet" href="site.css?v=20261220-2" />
   </head>
-  <body>
+  <body class="homepage">
     <header class="top">
       <div class="top-in">
         <a class="home" href="#about"><img src="assets/mamekon-wave.webp" width="150" height="158" alt="ホーム" /></a>
@@ -36,21 +36,23 @@
 
     <main>
       <section id="about">
-        <h1>櫻本 晃弘<small lang="en">Akihiro Sakuramoto</small></h1>
-        <p class="affil">北陸先端科学技術大学院大学 AI知性領域 博士前期課程</p>
         <figure class="vision">
           <img src="assets/mamekon-engawa.webp" width="1536" height="1024"
                alt="お茶を手に縁側に座るおばあさんと、隣で顔を見上げる紺色のロボット「まめこん」" fetchpriority="high" />
         </figure>
-        <p>ヒューマンロボットインタラクション、社会的信号処理、<span class="phrase">マルチモーダルインタラクション</span>を研究しています。</p>
-        <div class="links">
-          <a href="mailto:s2510069@jaist.ac.jp"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#mail"></use></svg>Email</a>
-          <a href="https://scholar.google.com/citations?user=QK0fPP0AAAAJ&amp;hl=ja"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#scholar"></use></svg>Google Scholar</a>
-          <a href="https://researchmap.jp/akihiro-sakuramoto"><img class="icon" src="assets/researchmap-icon.gif" alt="" width="16" height="16" />researchmap</a>
-          <a href="https://github.com/aki41105"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg>GitHub</a>
-          <a href="https://orcid.org/0009-0006-7932-0219"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#orcid"></use></svg>ORCID</a>
-          <a href="https://www.linkedin.com/in/akihiro-sakuramoto-37024b328/"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#linkedin"></use></svg>LinkedIn</a>
-          <a href="assets/cv.pdf"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#doc"></use></svg>CV</a>
+        <div class="intro">
+          <h1>櫻本 晃弘<small lang="en">Akihiro Sakuramoto</small></h1>
+          <p class="affil">北陸先端科学技術大学院大学 AI知性領域 博士前期課程</p>
+          <p>ヒューマンロボットインタラクション、<span class="phrase">社会的信号処理、</span><span class="phrase">マルチモーダルインタラクション</span>を研究しています。</p>
+          <div class="links">
+            <a href="mailto:s2510069@jaist.ac.jp"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#mail"></use></svg>Email</a>
+            <a href="https://scholar.google.com/citations?user=QK0fPP0AAAAJ&amp;hl=ja"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#scholar"></use></svg>Google Scholar</a>
+            <a href="https://researchmap.jp/akihiro-sakuramoto"><img class="icon" src="assets/researchmap-icon.gif" alt="" width="16" height="16" />researchmap</a>
+            <a href="https://github.com/aki41105"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg>GitHub</a>
+            <a href="https://orcid.org/0009-0006-7932-0219"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#orcid"></use></svg>ORCID</a>
+            <a href="https://www.linkedin.com/in/akihiro-sakuramoto-37024b328/"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#linkedin"></use></svg>LinkedIn</a>
+            <a href="assets/cv.pdf"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#doc"></use></svg>CV</a>
+          </div>
         </div>
       </section>
 
@@ -111,7 +113,7 @@
           <li class="row has-mark">
             <img class="mark location" src="assets/marks/toyama-university-01.webp" alt="" width="256" height="342" loading="lazy" />
             <span class="when">2021年4月 – 2025年3月</span>
-            <span class="what">富山大学 工学部 工学科 電気電子工学コース<span class="aside">（<a href="gallery-toyama-university.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#photos"></use></svg>写真</a>）</span></span>
+            <span class="what">富山大学 工学部 工学科 電気電子工学コース<span class="aside">（<a id="photos" href="gallery-toyama-university.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#photos"></use></svg>写真</a>）</span></span>
           </li>
         </ul>
       </section>
@@ -171,15 +173,6 @@
             <span class="what">Association for Computing Machinery (ACM)</span>
           </li>
         </ul>
-      </section>
-
-      <section id="photos">
-        <h2><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#photos"></use></svg>写真</h2>
-        <div class="photos">
-          <a href="gallery-expo-osaka.html"><img src="assets/expo-2025-osaka-12.webp" alt="" width="1100" height="1465" loading="lazy" />大阪万博</a>
-          <a href="gallery-owara-kazenobon-2024.html"><img src="assets/owara-kazenobon-2024-45.webp" alt="" width="1800" height="1350" loading="lazy" />おわら風の盆</a>
-          <a href="gallery-library.html"><img src="assets/library-2026-atrium-1.webp" alt="" width="1800" height="1012" loading="lazy" />図書館の風景</a>
-        </div>
       </section>
 
       <section id="contact">
