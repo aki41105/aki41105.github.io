@@ -16,7 +16,8 @@ permalink: /site.css
   --texture: url("/assets/paper.svg?v=2");
   --ink: #30394a;
   --secondary: #53657b;
-  --rule: #d9cab1;
+  --stroke: url("/assets/divider.svg");
+  --rule: var(--stroke) center top / 100% clamp(7px, .85vw, 10px) no-repeat;
   --link: #a34425;
   --apricot: #f1a46e;
   --navy: #203653;
@@ -30,7 +31,7 @@ body, #about::after {
   background: var(--paper) var(--texture);
   background-blend-mode: soft-light;
 }
-.top, #about { background: var(--wash) var(--texture); }
+#about { background: var(--wash) var(--texture); }
 body {
   min-height: 100vh;
   margin: 0;
@@ -57,7 +58,7 @@ h2::after, main > h1::after, .photo-detail h1::after {
   bottom: 0;
   width: min(100%, 6em);
   height: .24em;
-  background: url("/assets/underline.svg") center / 100% 100% no-repeat;
+  background: url("/assets/underline.svg?v=2") center / 100% 100% no-repeat;
 }
 .homepage h2::after { left: 1.73em; width: calc(100% - 1.6em); }
 .homepage section:nth-of-type(odd) h2::after { transform: scaleX(-1); }
@@ -79,7 +80,7 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
   margin-inline: auto;
 }
 .top {
-  border-bottom: 1px solid #73522f26;
+  background: var(--stroke) center bottom / 100% 5px no-repeat, var(--wash) var(--texture);
   position: sticky;
   top: 0;
   z-index: 1;
@@ -238,7 +239,7 @@ main > section + section {
   column-gap: 2.5rem;
   align-items: start;
   padding-block: 2.375rem 2.625rem;
-  border-top: 1px solid var(--rule);
+  background: var(--rule);
 }
 main > section + section > :not(h2) { grid-column: 2; }
 .plain { padding: 0; list-style: none; }
@@ -251,13 +252,13 @@ main > section + section > :not(h2) { grid-column: 2; }
 .row + .row { margin-top: 1.125rem; }
 .when, .venue, .photo-detail-meta, figcaption, footer { color: var(--secondary); }
 .when { font-size: .875rem; font-variant-numeric: tabular-nums; }
-#news { border-top: 0; }
+#news { background: none; }
 #news .row + .row { margin-top: .5rem; }
 #news .what:lang(ja) { text-wrap: balance; }
 
 /* 業績 */
 .pub + .pub { margin-top: 2rem; }
-#publications ul + h3 { padding-top: 1.75rem; border-top: 1px solid var(--rule); }
+#publications ul + h3 { padding-top: 1.75rem; background: var(--rule); background-size: 100% 6px; }
 #publications h3 { color: var(--secondary); font-size: .9375rem; }
 .title { font-size: 1.25rem; line-height: 1.45; color: var(--navy); text-wrap: balance; }
 .authors, .venue { font-size: .9375rem; line-height: 1.65; }
@@ -270,7 +271,7 @@ main > section + section > :not(h2) { grid-column: 2; }
 
 #awards, #memberships { align-items: center; }
 #contact:target { text-decoration: underline; }
-footer { padding-block: 1.25rem 2.5rem; border-top: 1px solid var(--rule); font-size: .875rem; }
+footer { padding-block: 1.25rem 2.5rem; background: var(--rule); font-size: .875rem; }
 
 /* 写真・404 */
 main > .affil, .photo-detail-meta { color: var(--secondary); margin-top: .5rem; }
