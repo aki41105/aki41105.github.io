@@ -33,52 +33,90 @@ body {
   isolation: isolate;
   min-height: 100vh;
   margin: 0;
-  background: var(--paper);
+  background: var(--paper) var(--texture);
+  background-blend-mode: soft-light;
   color: var(--ink);
   font: 1rem/1.85 "Yusei Magic", "Hiragino Sans", "Yu Gothic", sans-serif;
   overflow-wrap: anywhere;
   line-break: strict;
 }
-/* 紙目と下塗りは固定する。アドレスバーの開閉で絵の大きさを変えない。 */
-body::before, body::after {
-  position: fixed;
-  inset: 0 0 auto;
-  height: 100vh;
-  height: 100lvh;
+/* 紙と下塗りはページに沿って流す。長いページでは絵の継ぎ目だけ紙の色に戻す。 */
+body::before {
+  --sheet: 100% min(100%, max(66rem, 105vw));
+  --seam: linear-gradient(transparent, #000 7%, #000 91%, transparent);
+  content: "";
+  position: absolute;
+  inset: 0;
   z-index: -2;
   pointer-events: none;
+  background: var(--watercolor) center top / var(--sheet) repeat-y;
+  -webkit-mask: var(--seam) center top / var(--sheet) repeat-y;
+  mask: var(--seam) center top / var(--sheet) repeat-y;
+  opacity: .43;
 }
-body::before {
-  content: "";
-  background: var(--texture), var(--watercolor) center 16% / 100% max(100%, 93vw) no-repeat;
-  background-blend-mode: soft-light;
-  opacity: .52;
-}
-/* 解説では図中の細い線や小さな数字を読みやすくする。 */
-.research-page::before { opacity: .34; }
+.research-page::before { opacity: .32; }
 
-/* 同じ水彩の縁を重ね、読み進めるにつれて右下の青緑を広げる。 */
-@keyframes watercolor {
-  from { opacity: 0; transform: translateY(16%) scale(1.2, 1.34); }
-  40%  { opacity: calc(var(--pigment) * .75); }
-  to   { opacity: var(--pigment); transform: translateY(-16%) scale(1, 1.34); }
+/* スクロールした場所に絵の具を置く。紙に吸い込まれる薄い縁と濃い芯を分ける。 */
+.pigments {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
 }
-@media screen and (prefers-reduced-motion: no-preference) {
-  body::after {
-    --pigment: .52;
-    content: "";
-    background: var(--watercolor) center / 100% 100% no-repeat;
-    opacity: 0;
-    animation: watercolor 1s linear var(--wash-delay, 0s) both paused;
-  }
-  .research-page::after { --pigment: .29; }
-  @supports (animation-timeline: scroll(root block)) {
-    body::after {
-      animation: watercolor linear both;
-      animation-duration: auto;
-      animation-timeline: scroll(root block);
-    }
-  }
+.bloom {
+  --color: left 40%;
+  --edge: left;
+  --mask: right;
+  --depth: .68;
+  --saturation: 1.9;
+  position: absolute;
+  left: 0;
+  width: min(48vw, 35rem);
+  aspect-ratio: 1.05;
+  transform: translateY(-50%);
+  animation: dry 5s ease-out forwards;
+}
+.bloom[data-ink="1"], .bloom[data-ink="3"] {
+  --color: right 46%;
+  --edge: right;
+  --mask: left;
+  left: auto;
+  right: 0;
+}
+.bloom[data-ink="2"] { --color: left 5%; --saturation: 1.1; }
+.bloom[data-ink="3"] { --color: right bottom; }
+.bloom::before, .bloom::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--watercolor) var(--color) / 400% 410% no-repeat;
+  filter: saturate(var(--saturation));
+  --shape: url("/assets/bleed.svg") var(--mask) center / 200% 100% no-repeat;
+  -webkit-mask: var(--shape);
+  mask: var(--shape);
+  transform-origin: var(--edge) center;
+  animation: diffuse 1.7s cubic-bezier(.2,.44,.23,.95) both;
+}
+.bloom::after {
+  inset-block: 7% 19%;
+  background-size: 550% 470%;
+  filter: saturate(calc(var(--saturation) * .85));
+  animation-delay: .31s;
+  animation-duration: 1.45s;
+}
+@keyframes diffuse {
+  from { transform: scale(.09,.18); opacity: 0; }
+  40% { opacity: 1; }
+  to { transform: scale(1); opacity: .83; }
+}
+@keyframes dry {
+  0%, 35% { opacity: var(--depth); }
+  100% { opacity: 0; }
+}
+.research-page .bloom { --depth: .32; }
+@media (prefers-reduced-motion: reduce), print {
+  .pigments { display: none; }
 }
 
 h1, h2, h3, p, ul, figure { margin: 0; }
@@ -357,8 +395,8 @@ figcaption { font-size: .875rem; margin-top: .375rem; text-align: center; }
 }
 
 @media (max-width: 56rem) {
-  body::before { opacity: .43; }
-  body::after { --pigment: .38; }
+  body::before { opacity: .36; }
+  .bloom { --depth: .5; width: 58vw; aspect-ratio: .81; }
   main > section + section { display: block; }
   h2 { margin-bottom: 1.5rem; }
   .top nav { font-size: .875rem; gap: 0 1rem; }
