@@ -39,21 +39,47 @@ body {
   overflow-wrap: anywhere;
   line-break: strict;
 }
-/* 紙目と水彩を画面に固定する。スマホのアドレスバーが隠れても絵の大きさは変えない。 */
-body::before {
-  content: "";
+/* 紙目と下塗りは固定する。アドレスバーの開閉で絵の大きさを変えない。 */
+body::before, body::after {
   position: fixed;
   inset: 0 0 auto;
   height: 100vh;
   height: 100lvh;
   z-index: -2;
   pointer-events: none;
+}
+body::before {
+  content: "";
   background: var(--texture), var(--watercolor) center 16% / 100% max(100%, 93vw) no-repeat;
   background-blend-mode: soft-light;
   opacity: .52;
 }
 /* 解説では図中の細い線や小さな数字を読みやすくする。 */
 .research-page::before { opacity: .34; }
+
+/* 同じ水彩の縁を重ね、読み進めるにつれて右下の青緑を広げる。 */
+@keyframes watercolor {
+  from { opacity: 0; transform: translateY(16%) scale(1.2, 1.34); }
+  40%  { opacity: calc(var(--pigment) * .75); }
+  to   { opacity: var(--pigment); transform: translateY(-16%) scale(1, 1.34); }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  body::after {
+    --pigment: .52;
+    content: "";
+    background: var(--watercolor) center / 100% 100% no-repeat;
+    opacity: 0;
+    animation: watercolor 1s linear var(--wash-delay, 0s) both paused;
+  }
+  .research-page::after { --pigment: .29; }
+  @supports (animation-timeline: scroll(root block)) {
+    body::after {
+      animation: watercolor linear both;
+      animation-duration: auto;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
 
 h1, h2, h3, p, ul, figure { margin: 0; }
 h1, h2 { color: var(--navy); font-weight: 400; }
@@ -332,6 +358,7 @@ figcaption { font-size: .875rem; margin-top: .375rem; text-align: center; }
 
 @media (max-width: 56rem) {
   body::before { opacity: .43; }
+  body::after { --pigment: .38; }
   main > section + section { display: block; }
   h2 { margin-bottom: 1.5rem; }
   .top nav { font-size: .875rem; gap: 0 1rem; }
