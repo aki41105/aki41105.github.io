@@ -12,7 +12,7 @@ permalink: /site.css
 :root {
   color-scheme: light;
   --paper: #f9edda;
-  --wash: #fcead3;
+  --wood: #67412c;
   --hero-paper: rgb(227 132 48 / 12%);
   --texture: url("/assets/paper.svg?v=2");
   --watercolor: url("/assets/watercolor-paper.webp");
@@ -103,10 +103,17 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
   margin-inline: auto;
 }
 .top {
-  background: var(--stroke) center bottom / 100% 5px no-repeat, var(--wash) var(--texture);
   position: sticky;
   top: 0;
   z-index: 1;
+}
+@media screen {
+  .top {
+    --link: #ffe0a8;
+    color: #fff4df;
+    background: var(--texture), url("/assets/wood-grain.svg") center / 52.5rem 100% repeat-x, var(--wood);
+    background-blend-mode: soft-light, normal;
+  }
 }
 .top-in {
   min-height: var(--nav-height);
@@ -124,7 +131,14 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
   white-space: nowrap;
 }
 .top a:hover { text-decoration: underline .15em var(--apricot); }
-.home img { width: 2.875rem; height: auto; border-radius: 50%; }
+.home {
+  width: 2.875rem;
+  aspect-ratio: 1;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: #f7ddb6;
+}
+.home img { width: 88%; height: auto; border-radius: 50%; }
 /* 水彩画の白い余白を台紙の色になじませる。 */
 .vision, .home img, .icon[data-icon] { mix-blend-mode: multiply; }
 .icon {
@@ -166,7 +180,43 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 .icon[data-icon="acm"] { background-size: 365% auto; background-position: 96% 45%; }
 
 h2 .icon { width: 1.6em; height: 1.6em; margin: -.125em .28em -.125em 0; }
-.top .icon[data-icon] { width: 1.5em; height: 1.5em; margin-right: .23em; }
+/* 木目の上では水彩の色を残し、各アイコンの外側の白い紙だけを隠す。 */
+.top .icon[data-icon] {
+  width: 1.5em;
+  height: 1.5em;
+  margin-right: .23em;
+  mix-blend-mode: normal;
+  background-color: #fff0d6;
+  background-blend-mode: multiply;
+}
+.top .icon[data-icon="news"] {
+  clip-path: polygon(8% 28%, 13% 23%, 77% 13%, 93% 74%, 22% 88%, 17% 85%);
+}
+.top .icon[data-icon="publications"] {
+  clip-path: polygon(5% 26%, 27% 22%, 42% 22%, 49% 26%, 64% 20%, 85% 20%, 94% 69%, 77% 68%,
+    62% 71%, 66% 81%, 60% 82%, 56% 74%, 39% 72%, 10% 79%);
+}
+.top .icon[data-icon="education"] {
+  clip-path: polygon(10% 66%, 32% 52%, 26% 42%, 29% 37%, 45% 39%, 76% 16%, 84% 20%, 91% 33%,
+    90% 40%, 70% 53%, 80% 61%, 79% 65%, 69% 64%, 72% 70%, 61% 66%, 63% 75%,
+    56% 76%, 51% 82%, 48% 67%, 30% 82%, 19% 82%, 11% 75%);
+}
+.top .icon[data-icon="experience"] {
+  clip-path: polygon(15% 35%, 20% 30%, 34% 29%, 37% 20%, 46% 16%, 59% 17%, 66% 29%, 84% 31%,
+    90% 38%, 92% 74%, 87% 81%, 75% 84%, 17% 80%, 10% 75%);
+}
+.top .icon[data-icon="awards"] {
+  clip-path: polygon(12% 8%, 33% 9%, 47% 34%, 52% 8%, 74% 8%, 56% 44%, 68% 53%, 74% 69%,
+    69% 81%, 59% 90%, 45% 92%, 32% 88%, 25% 80%, 22% 68%, 27% 55%, 39% 45%);
+}
+.top .icon[data-icon="globe"] {
+  clip-path: polygon(19% 23%, 31% 15%, 50% 12%, 67% 18%, 76% 5%, 83% 9%, 81% 18%, 92% 35%,
+    92% 51%, 87% 64%, 77% 74%, 61% 81%, 58% 86%, 69% 89%, 69% 94%, 38% 94%,
+    38% 89%, 45% 86%, 46% 82%, 21% 75%, 12% 64%, 10% 43%);
+}
+.top .icon[data-icon="project"] {
+  clip-path: polygon(7% 44%, 66% 35%, 81% 9%, 86% 8%, 92% 13%, 73% 45%, 79% 79%, 13% 87%);
+}
 .top .icon, .what .icon { width: 1.1em; height: 1.1em; vertical-align: -.18em; }
 img.icon { width: 1.05em; height: 1.05em; object-fit: contain; vertical-align: -.15em; }
 .top nav {
@@ -176,7 +226,7 @@ img.icon { width: 1.05em; height: 1.05em; object-fit: contain; vertical-align: -
   gap: 0 clamp(1rem, 2.5vw, 1.875rem);
   font-size: .9375rem;
 }
-.top nav a:not([lang]) { color: var(--navy); }
+.top nav a:not([lang]) { color: inherit; }
 .top nav a[lang] { margin-left: .5rem; }
 
 /* 自己紹介とまめこん */
@@ -391,7 +441,7 @@ figcaption { font-size: .875rem; margin-top: .375rem; text-align: center; }
   html { scroll-padding-top: 1.25rem; }
   .top { position: static; }
   .top-in { min-height: 3.5rem; position: relative; padding-block: .375rem; }
-  .home img { width: 2.5rem; }
+  .home { width: 2.75rem; }
   .top nav { width: 100%; justify-content: space-between; column-gap: .5rem; }
   .top .icon[data-icon] { width: 1.35em; height: 1.35em; margin-right: .18em; }
   .top nav:lang(en) { font-size: clamp(.8125rem, 3.45vw, .875rem); }
