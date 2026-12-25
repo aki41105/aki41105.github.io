@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: "Yusei Magic"; src: url("/assets/fonts/yusei-magic.woff") format("woff"); }
+html, body { margin: 0; background: #f9edda; overflow: hidden; }
+canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="kit.js"></script>
+<script src="hai.js"></script>
+<script src="icmi.js"></script>
+<script src="poster.js"></script>
+<script>
+  const q = new URLSearchParams(location.search), film = FILMS[q.get('v') || 'hai'](q.get('lang') || 'ja');
+  window.duration = film.duration;
+  window.seek = t => K.render(film, t);
+  window.poster = kind => { K.paperReset(); POSTERS[q.get('v') || 'hai'](q.get('lang') || 'ja', kind, Math.round(film.duration)); };
+  window.ready = document.fonts.load('40px "Yusei Magic"', 'aあ漢').then(() => K.load(film.images));
+  /* そのまま開いたときは、確かめるために通して動かす（?v=hai&lang=ja&play=秒）。 */
+  if (q.has('play')) window.ready.then(() => { const t0 = performance.now() - 1000 * (+q.get('play') || 0); (function f() { seek(((performance.now() - t0) / 1000) % film.duration); requestAnimationFrame(f); })(); });
+</script>
+</body>
+</html>

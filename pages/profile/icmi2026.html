@@ -8,21 +8,23 @@ permalink: /icmi2026.html
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Multimodal Rapport Estimation in Real-World HRI | ICMI 2026</title>
-  <meta name="description" content="ICMI 2026 research by Akihiro Sakuramoto and colleagues: estimating rapport in real-world human–robot interaction. Paper, research overview, and related links.">
+  <meta name="description" content="Estimating rapport between people and a shop robot from words, voice, and video. A video and plain-language explanation of our ICMI 2026 paper.">
   <link rel="canonical" href="https://aki41105.github.io/icmi2026.html">
-  <meta property="og:title" content="Multimodal Rapport Estimation in Real-World HRI">
-  <meta property="og:description" content="ICMI 2026 · Paper, research overview, and related links.">
-  <meta property="og:type" content="website">
+  <link rel="alternate" hreflang="ja" href="https://aki41105.github.io/icmi2026-ja.html">
+  <link rel="alternate" hreflang="en" href="https://aki41105.github.io/icmi2026.html">
+  <meta property="og:title" content="Can AI estimate how well a conversation with a robot went? (ICMI 2026)">
+  <meta property="og:description" content="Estimating rapport between people and a shop robot from words, voice, and video. A video and plain-language explanation of our ICMI 2026 paper.">
+  <meta property="og:type" content="article">
   <meta property="og:url" content="https://aki41105.github.io/icmi2026.html">
-  <meta property="og:image" content="https://aki41105.github.io/assets/og/icmi2026.jpg">
+  <meta property="og:image" content="https://aki41105.github.io/assets/og/icmi2026-en.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="ICMI 2026 paper: Multimodal Rapport Estimation in Real-World HRI">
+  <meta property="og:image:alt" content="ICMI 2026. Adding voice and video to words gave better estimates of rapport: agreement (CCC) 0.580 to 0.656. Drawing of three people talking with a robot in a shop.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#67412c">
   <link rel="icon" href="/assets/favicon-32x32.png" type="image/png">
-  <link rel="stylesheet" href="/site.css?v=20261221-17">
-  <link rel="stylesheet" href="/classical.css?v=20261221-6">
+  <link rel="stylesheet" href="/site.css?v=20261225-1">
+  <link rel="stylesheet" href="/classical.css?v=20261225-1">
 </head>
 <body class="research-page">
   <header class="top">
@@ -30,73 +32,222 @@ permalink: /icmi2026.html
       <a class="home" href="/index-en.html"><img src="/assets/mamekon-wave.webp" width="150" height="158" alt="Akihiro Sakuramoto"></a>
       <nav aria-label="Page navigation">
         <a href="#overview"><span class="icon" data-icon="news" aria-hidden="true"></span>Overview</a>
-        <a href="#figures"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261221#chart"></use></svg>Figures</a>
-        <a href="#materials"><span class="icon" data-icon="project" aria-hidden="true"></span>Materials</a>
-        <a href="#cite"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261221#quote"></use></svg>Cite</a>
-        <a class="all-papers" href="/index-en.html#publication-icmi-2026"><span class="icon" data-icon="publications" aria-hidden="true"></span>Publications</a>
+        <a href="#method"><span class="icon" data-icon="project" aria-hidden="true"></span>Method</a>
+        <a href="#results"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261221#chart"></use></svg>Results</a>
+        <a href="#materials"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261221#doc"></use></svg>Materials</a>
+        <a class="all-papers" href="/index-en.html#publications"><span class="icon" data-icon="publications" aria-hidden="true"></span>Publications</a>
+        <a href="/icmi2026-ja.html" lang="ja" hreflang="ja"><span class="icon" data-icon="globe" aria-hidden="true"></span>日本語</a>
       </nav>
     </div>
   </header>
   <main>
     <article aria-labelledby="paper-title">
       <header class="research-hero">
-        <img class="conference" src="/assets/marks/icmi2026.webp" alt="" width="360" height="116">
         <p class="research-eyebrow">ICMI 2026 · RESEARCH PAPER</p>
-        <h1 id="paper-title">Multimodal Rapport Estimation <span>in Real-World HRI</span></h1>
+        <p class="finding">Adding voice and video to words gave <em>better estimates of rapport</em> between people and a robot.</p>
+        <p class="lead">We used AI models to estimate rapport, the quality of the relationship, as rated by observers for 97 people who talked with a robot in a shop. Averaging a language model that reads the words with models of voice and video came closest to the human ratings.</p>
+        <h1 id="paper-title">Multimodal Rapport Estimation in <span class="phrase">Real-World</span> HRI</h1>
         <p class="research-authors"><span><strong>Akihiro Sakuramoto</strong><sup>1</sup>,</span> <span>Takato Hayashi<sup>1</sup>,</span>
           <span>Ryo Miyoshi<sup>2,3</sup>,</span> <span>Yuki Okafuji<sup>2,3</sup>,</span> <span>Shogo Okada<sup>1</sup></span></p>
-        <p class="research-affiliations"><sup>1</sup> Japan Advanced Institute of <span>Science and Technology (JAIST)</span><br>
-          <sup>2</sup> CyberAgent &nbsp; <sup>3</sup> The University of Osaka</p>
-        <div class="research-actions" role="group" aria-label="Summary and links">
-          <details lang="ja">
-            <summary>日本語で概要を読む</summary>
-            <p>実店舗での人とロボットの対話を対象に、第三者が評定したラポール（関係の質）を推定する研究です。
-              日本のドラッグストアで収録した62セッションを用い、テキスト・音声・映像のモデルを比較しました。</p>
-            <p>Gemini 2.5 Flashのテキスト予測と、HuBERTの音声予測・V-JEPAの映像予測を組み合わせた手法が、全体として最も良い性能を示しました。
-              対話時間や参加人数によって性能が変わることも確認しています。</p>
-          </details>
-          <a href="https://dl.acm.org/doi/10.1145/3776574.3831184"><span class="icon" data-icon="acm" aria-hidden="true"></span>ACM Digital Library</a>
-          <a href="https://arxiv.org/pdf/2608.18401"><img class="icon" src="/assets/arxiv-icon.svg" alt="" width="16" height="16">arXiv (PDF)</a>
-          <a href="https://github.com/aki41105/research-ICMI_2026_Multimodal-Rapport-Estimation-in-Real-World-HRI" target="_blank" rel="noopener noreferrer"><span class="icon" data-icon="github" aria-hidden="true"></span>Source code (GitHub)</a>
+        <p class="research-affiliations"><span><sup>1</sup> Japan Advanced Institute of Science and Technology (JAIST)</span>
+          <span><sup>2</sup> CyberAgent</span> &nbsp; <span><sup>3</sup> The University of Osaka</span></p>
+        <div class="research-actions" role="group" aria-label="Paper and materials">
+          <a href="https://doi.org/10.1145/3776574.3831184"><span class="icon" data-icon="acm" aria-hidden="true"></span>Paper (ACM)</a>
+          <a href="https://arxiv.org/abs/2608.18401"><img class="icon" src="/assets/arxiv-icon.svg" alt="" width="16" height="16">arXiv</a>
+          <a href="#cite"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261221#quote"></use></svg>Cite</a>
         </div>
       </header>
-      <div class="study">
-        <section aria-labelledby="overview">
-          <h2 id="overview">Understanding interaction quality in the real world</h2>
-          <p>How can we estimate the quality of a conversation between people and a robot outside the laboratory?
-            We study third-party-rated rapport in 62 robot–customer interaction sessions recorded in a Japanese drugstore.</p>
-          <p>We compare zero-shot language models, pretrained text, audio and visual models, and prediction-level fusion.
-            Combining Gemini 2.5 Flash text predictions with HuBERT audio and V-JEPA visual predictions performs best overall.
-            Performance also varies with interaction duration and group size.</p>
-        </section>
-        <section aria-labelledby="figures">
-          <h2 id="figures">Figures</h2>
-          <figure>
-            <a class="figure-link" href="/assets/research/icmi2026-ccc-by-group-size.webp" aria-label="Open figure 1 at full size" aria-describedby="figure-1">
-              <img id="figure-1" src="/assets/research/icmi2026-ccc-by-group-size.webp" width="1400" height="845" loading="lazy"
-                alt="Line plot of CCC for each prediction model across one-, two-, and three-person interactions. Gemini 2.5 Flash (T) stays relatively high across group sizes, while V-JEPA (V) declines as the number of participants increases.">
-              <span><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261221#enlarge"></use></svg>Full size</span>
-            </a>
-            <figcaption>From the paper. Estimation performance (CCC) of each model across one-, two-, and three-participant interactions.</figcaption>
-          </figure>
-        </section>
-        <section aria-labelledby="materials">
-          <h2 id="materials">Research materials</h2>
-          <ul>
-            <li><span class="icon" data-icon="acm" aria-hidden="true"></span><span><a href="https://doi.org/10.1145/3776574.3831184">Paper on the ACM Digital Library</a> — ICMI '26, Napoli, Italy, October 5–9, 2026.</span></li>
-            <li><img class="icon" src="/assets/arxiv-icon.svg" alt="" width="16" height="16"><span><a href="https://arxiv.org/abs/2608.18401">Preprint on arXiv</a> — the publicly available version.</span></li>
-            <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261221#dataset"></use></svg><span><a href="https://research.cyberagent.ai/escort-ai-dataset/">EscortAI Dataset</a> — dataset overview from CyberAgent AI Lab.</span></li>
-            <li><span class="icon" data-icon="github" aria-hidden="true"></span><span><a href="https://github.com/aki41105/research-ICMI_2026_Multimodal-Rapport-Estimation-in-Real-World-HRI" target="_blank" rel="noopener noreferrer">Source code on GitHub</a> — code for the paper.</span></li>
-            <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261221#chart"></use></svg><span>Poster — being prepared.</span></li>
-          </ul>
-        </section>
+      <div class="film" id="film">
+        <figure>
+        <div class="screen"><video controls playsinline preload="metadata" width="1920" height="1080" poster="/assets/research/video/icmi2026-en.webp" aria-label="Explainer video of the ICMI 2026 paper" data-play="Play the video (67 seconds, no sound)">
+          <source src="/assets/research/video/icmi2026-en.mp4" type="video/mp4">
+          <a href="/assets/research/video/icmi2026-en.mp4">Open the video</a>
+        </video></div>
+        <figcaption>A 67-second video with captions and no sound. The pictures were drawn to explain the study; they show no participants, and the real robot looks different. The characters and scenes were made with an image-generation AI.</figcaption>
+        </figure>
+        <details>
+          <summary>Read the video as text</summary>
+          <ol>
+            <li>In a real shop, group size and length vary from one conversation to the next. We analyzed 97 users in 62 sessions at a drugstore. The conversations lasted from 12 to 227 seconds.</li>
+            <li>Three trained annotators watched the videos and rated each user’s rapport (interpersonal warmth, mutual attentiveness, and coordination) on eight items from 1 to 5. We tested how well AI models can estimate these scores.</li>
+            <li>A language model (Gemini 2.5 Flash) read the words, with no extra training. Separate models, built on HuBERT and V-JEPA, handled voice and video. Then we averaged their predictions.</li>
+            <li>Agreement with the ratings (CCC) was 0.310 for video only, 0.460 for voice only, and 0.580 for words only. Averaging all three gave 0.656, the best of all the combinations we compared.</li>
+            <li>In larger groups, the voice and video estimates agreed less with the ratings, while the language model still agreed well. But we had only 13 users in groups of three.</li>
+            <li>The models estimate rapport as seen by observers, not what the users themselves felt.</li>
+            <li>Voice and video held cues to rapport that the language model alone did not capture.</li>
+          </ol>
+        </details>
       </div>
-      <section aria-labelledby="cite">
-        <div class="citation-title">
-          <h2 id="cite">Cite this paper</h2>
-          <button type="button" data-copy="bibtex-icmi2026" hidden><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261221#copy"></use></svg><span aria-live="polite">Copy BibTeX</span></button>
+
+      <section aria-labelledby="overview">
+        <h2 id="overview">The study in brief</h2>
+        <ul class="cards">
+          <li class="card"><h3>What did we ask?</h3><p>Can AI models estimate, from a recording, how good the relationship between a person and a shop robot looked to observers?</p></li>
+          <li class="card"><h3>What did we find?</h3><p>On its own, a language model reading the words agreed best with the ratings. Adding models of voice and video raised the agreement further.</p></li>
+          <li class="card"><h3>Why does it matter?</h3><p>A shop cannot hand out a questionnaire after every conversation. Automatic estimates of its quality could help improve how robots talk with people.</p></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="rapport">
+        <h2 id="rapport">Turning rapport into a score</h2>
+        <div class="side">
+          <img src="/assets/research/icmi2026-annotators.webp" width="1000" height="654" loading="lazy" alt="Three annotators sit at a desk, watching videos and filling in rating sheets.">
+          <div>
+            <p>Rapport is the quality of the relationship that emerges between people as they interact. Here, three trained annotators watched the videos and rated how much rapport each person appeared to hold toward the robot.</p>
+            <p>A shop is not a laboratory. People come, leave, and join as they like. The conversations we analyzed had one to three people and lasted 12 to 227 seconds, with a median of 40 seconds.</p>
+          </div>
         </div>
-        <pre id="bibtex-icmi2026">@inproceedings{sakuramoto2026rapport,
+      </section>
+
+      <section aria-labelledby="method">
+        <h2 id="method">Three separate estimates, then an average</h2>
+        <ul class="cards streams">
+          <li class="card c-words">
+            <img src="/assets/research/icmi2026-words.webp" width="260" height="185" loading="lazy" alt="">
+            <h3>Words → <span class="phrase">Gemini 2.5 Flash</span></h3>
+            <p>A large language model reads the transcript and rates the same eight items as the human annotators. It had no training for this task.</p>
+            <p class="weight">Weight 1/2</p>
+          </li>
+          <li class="card c-voice">
+            <img src="/assets/research/icmi2026-voice.webp" width="220" height="256" loading="lazy" alt="">
+            <h3>Voice → <span class="phrase">HuBERT</span></h3>
+            <p>A pretrained audio model extracts features of the voice, and a small network learns to predict the rapport score from them.</p>
+            <p class="weight">Weight 1/4</p>
+          </li>
+          <li class="card c-video">
+            <img src="/assets/research/icmi2026-video.webp" width="220" height="258" loading="lazy" alt="">
+            <h3>Video → <span class="phrase">V-JEPA</span></h3>
+            <p>A pretrained video model does the same for the images of each person.</p>
+            <p class="weight">Weight 1/4</p>
+          </li>
+        </ul>
+        <p class="merge">The final estimate is the average: half from the words, and half from the voice and video models together.</p>
+      </section>
+
+      <section aria-labelledby="results">
+        <h2 id="results">The combination came closest to the human ratings</h2>
+        <div class="chart">
+          <p>Agreement with the ratings (CCC) <small>1 is perfect agreement, 0 is none</small></p>
+          <ul class="bars">
+            <li class="c-video"><span>Video only<small>V-JEPA</small></span><div class="bar"><i style="--v:0.31"></i><b>0.310</b></div></li>
+            <li class="c-voice"><span>Voice only<small>HuBERT</small></span><div class="bar"><i style="--v:0.46"></i><b>0.460</b></div></li>
+            <li class="c-words"><span>Words only<small>Gemini 2.5 Flash</small></span><div class="bar"><i style="--v:0.58"></i><b>0.580</b></div></li>
+            <li class="c-one"><span>All three into one model<small>Gemini 2.5 Flash</small></span><div class="bar"><i style="--v:0.618"></i><b>0.618</b></div></li>
+            <li class="c-all"><span>Separate models, averaged<small>Gemini + HuBERT + V-JEPA</small></span><div class="bar"><i style="--v:0.656"></i><b>0.656</b></div></li>
+          </ul>
+        </div>
+        <p style="margin-top:1.5rem">The language model reached 0.580 from the words alone. Giving words, voice, and video to the same model raised it to 0.618, and averaging separate models reached 0.656.</p>
+        <p>Voice and video models did not match the language model on their own. Still, they captured something the word-based estimate missed (partial correlation r = .359, increase in explained variance R² = .072), and adding them did improve the estimates.</p>
+        <details>
+          <summary>See the numbers for every condition</summary>
+          <div class="scroll" tabindex="0" role="region" aria-labelledby="t-all">
+            <table class="num">
+              <caption id="t-all">MAE is the mean error (lower is better); PCC is the correlation and CCC the agreement (higher is better). ST5 is Sentence-T5, a pretrained text model.</caption>
+              <thead><tr><th scope="col">Model</th><th scope="col" style="text-align:left">Input</th><th scope="col">MAE</th><th scope="col">PCC</th><th scope="col">CCC</th></tr></thead>
+              <tbody>
+              <tr class="group"><th scope="rowgroup" colspan="5">Baseline</th></tr>
+              <tr><th scope="row">Random baseline</th><td style="text-align:left">–</td><td>0.901</td><td>−0.004</td><td>−0.005</td></tr>
+              </tbody>
+              <tbody>
+              <tr class="group"><th scope="rowgroup" colspan="5">Language models, zero-shot (no training for this task)</th></tr>
+              <tr><th scope="row">GPT-5.4</th><td style="text-align:left">Words</td><td>0.617</td><td>0.644</td><td>0.555</td></tr>
+              <tr><th scope="row">Claude Sonnet 4.6</th><td style="text-align:left">Words</td><td>0.741</td><td>0.619</td><td>0.477</td></tr>
+              <tr><th scope="row">Gemini 2.5 Flash</th><td style="text-align:left">Words</td><td>0.634</td><td>0.665</td><td>0.580</td></tr>
+              <tr><th scope="row">Gemini 2.5 Flash</th><td style="text-align:left">Words, voice</td><td>0.592</td><td>0.602</td><td>0.550</td></tr>
+              <tr><th scope="row">Gemini 2.5 Flash</th><td style="text-align:left">Words, voice, video</td><td>0.549</td><td>0.625</td><td>0.618</td></tr>
+              </tbody>
+              <tbody>
+              <tr class="group"><th scope="rowgroup" colspan="5">Models trained on pretrained features</th></tr>
+              <tr><th scope="row">ST5</th><td style="text-align:left">Words</td><td>0.633</td><td>0.327</td><td>0.281</td></tr>
+              <tr><th scope="row">HuBERT</th><td style="text-align:left">Voice</td><td>0.616</td><td>0.464</td><td>0.460</td></tr>
+              <tr><th scope="row"><span class="phrase">V-JEPA</span></th><td style="text-align:left">Video</td><td>0.666</td><td>0.331</td><td>0.310</td></tr>
+              <tr><th scope="row">ST5 + HuBERT</th><td style="text-align:left">Words, voice</td><td>0.565</td><td>0.514</td><td>0.444</td></tr>
+              <tr><th scope="row">ST5 + <span class="phrase">V-JEPA</span></th><td style="text-align:left">Words, video</td><td>0.603</td><td>0.443</td><td>0.341</td></tr>
+              <tr><th scope="row">HuBERT + <span class="phrase">V-JEPA</span></th><td style="text-align:left">Voice, video</td><td>0.542</td><td>0.526</td><td>0.465</td></tr>
+              <tr><th scope="row">ST5 + HuBERT + <span class="phrase">V-JEPA</span></th><td style="text-align:left">Words, voice, video</td><td>0.540</td><td>0.567</td><td>0.444</td></tr>
+              </tbody>
+              <tbody>
+              <tr class="group"><th scope="rowgroup" colspan="5">Averaged with Gemini (words)</th></tr>
+              <tr><th scope="row">+ HuBERT</th><td style="text-align:left">Words, voice</td><td>0.507</td><td>0.660</td><td>0.629</td></tr>
+              <tr><th scope="row">+ <span class="phrase">V-JEPA</span></th><td style="text-align:left">Words, video</td><td>0.490</td><td>0.712</td><td>0.632</td></tr>
+              <tr class="best"><th scope="row">+ HuBERT + <span class="phrase">V-JEPA</span></th><td style="text-align:left">Words, voice, video</td><td>0.471</td><td>0.717</td><td>0.656</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <h3 id="group">Voice and video struggled as groups grew</h3>
+        <p>In larger groups, the voice and video models agreed less with the ratings, while the language model (Gemini) still agreed well even with three people. With only 13 users in groups of three, this needs to be checked with more data.</p>
+        <div class="chart">
+          <p>Agreement with the ratings by group size (CCC) <small>values from Figure 4 in the paper, to two decimals</small></p>
+          <svg viewBox="0 0 400 292" role="img" aria-label="For one, two, and three people: words (Gemini) 0.59, 0.53, 0.72; voice 0.52, 0.46, 0.20; video 0.50, 0.29, 0.04.">
+            <path d="M38 236H290" stroke="#cbbda6"/><text x="32" y="241" text-anchor="end" font-size="13" style="fill:#485a70">0.0</text>
+            <path d="M38 184H290" stroke="#cbbda6"/><text x="32" y="189" text-anchor="end" font-size="13" style="fill:#485a70">0.2</text>
+            <path d="M38 132H290" stroke="#cbbda6"/><text x="32" y="137" text-anchor="end" font-size="13" style="fill:#485a70">0.4</text>
+            <path d="M38 80H290" stroke="#cbbda6"/><text x="32" y="85" text-anchor="end" font-size="13" style="fill:#485a70">0.6</text>
+            <path d="M38 28H290" stroke="#cbbda6"/><text x="32" y="33" text-anchor="end" font-size="13" style="fill:#485a70">0.8</text>
+            <text x="62" y="262" text-anchor="middle" font-size="16">1 person</text><text x="62" y="282" text-anchor="middle" font-size="13" style="fill:#485a70">28 users</text>
+            <text x="168" y="262" text-anchor="middle" font-size="16">2 people</text><text x="168" y="282" text-anchor="middle" font-size="13" style="fill:#485a70">56 users</text>
+            <text x="274" y="262" text-anchor="middle" font-size="16">3 people</text><text x="274" y="282" text-anchor="middle" font-size="13" style="fill:#485a70">13 users</text>
+            <path d="M62 82.6L168 98.2L274 48.8" fill="none" stroke="#1f6296" stroke-width="4" stroke-linejoin="round"/><circle cx="62" cy="82.6" r="6" fill="#fffaf0" stroke="#1f6296" stroke-width="3.5"/><circle cx="168" cy="98.2" r="6" fill="#fffaf0" stroke="#1f6296" stroke-width="3.5"/><circle cx="274" cy="48.8" r="6" fill="#fffaf0" stroke="#1f6296" stroke-width="3.5"/><text x="287" y="54.8" font-size="17" style="fill:#1f6296">Words 0.72</text>
+            <path d="M62 100.8L168 116.4L274 184.0" fill="none" stroke="#2f7a5b" stroke-width="4" stroke-linejoin="round"/><circle cx="62" cy="100.8" r="6" fill="#fffaf0" stroke="#2f7a5b" stroke-width="3.5"/><circle cx="168" cy="116.4" r="6" fill="#fffaf0" stroke="#2f7a5b" stroke-width="3.5"/><circle cx="274" cy="184.0" r="6" fill="#fffaf0" stroke="#2f7a5b" stroke-width="3.5"/><text x="287" y="190.0" font-size="17" style="fill:#2f7a5b">Voice 0.20</text>
+            <path d="M62 106.0L168 160.6L274 225.6" fill="none" stroke="#9c5608" stroke-width="4" stroke-linejoin="round"/><circle cx="62" cy="106.0" r="6" fill="#fffaf0" stroke="#9c5608" stroke-width="3.5"/><circle cx="168" cy="160.6" r="6" fill="#fffaf0" stroke="#9c5608" stroke-width="3.5"/><circle cx="274" cy="225.6" r="6" fill="#fffaf0" stroke="#9c5608" stroke-width="3.5"/><text x="287" y="231.6" font-size="17" style="fill:#9c5608">Video 0.04</text>
+          </svg>
+        </div>
+        <details>
+          <summary>See the numbers by group size and length</summary>
+          <div class="scroll" tabindex="0" role="region" aria-labelledby="t-by">
+            <table class="num even">
+              <caption id="t-by">CCC in each condition. Values by group size are from Figure 4 in the paper (to two decimals), and those by length are from its text.</caption>
+              <thead><tr><th scope="col">Model</th><th scope="col">1 person</th><th scope="col">2 people</th><th scope="col">3 people</th><th scope="col">Up to 40 s</th><th scope="col">Over 40 s</th></tr></thead>
+              <tbody>
+              <tr><th scope="row">Gemini 2.5 Flash (words)</th><td>.59</td><td>.53</td><td>.72</td><td>.563</td><td>.551</td></tr>
+              <tr><th scope="row">ST5 (words)</th><td>.01</td><td>.38</td><td>.24</td><td>.168</td><td>.411</td></tr>
+              <tr><th scope="row">HuBERT (voice)</th><td>.52</td><td>.46</td><td>.20</td><td>.463</td><td>.420</td></tr>
+              <tr><th scope="row">V-JEPA (video)</th><td>.50</td><td>.29</td><td>.04</td><td>.330</td><td>.295</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+
+      <section aria-labelledby="data">
+        <h2 id="data">Data and evaluation</h2>
+        <table class="facts">
+          <tbody>
+            <tr><th scope="row">Setting</th><td>A drugstore in Japan, where the tabletop robot Sota offered store guidance and casual conversation. A person operated it remotely (Wizard-of-Oz).</td></tr>
+            <tr><th scope="row">Recording</th><td>131 sessions over six days and 32 hours, collected with approval from an institutional ethics committee.</td></tr>
+            <tr><th scope="row">Cases analyzed</th><td>97 users in 62 sessions. We excluded sessions with four or more people, preschool-aged children, or fewer than two user utterances, and four users with no usable speech.</td></tr>
+            <tr><th scope="row">Ratings</th><td>Three trained third-party annotators rated the eight items of the Reduced-Length CCR Scale from 1 to 5. They agreed well (ICC = .85). The mean score was 3.72.</td></tr>
+            <tr><th scope="row">Evaluation</th><td>Trained models were tested on users they had not seen, in 30 folds. Users from the same session were always kept in the same fold.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section aria-labelledby="limits">
+        <h2 id="limits">What to keep in mind</h2>
+        <ul class="points">
+          <li>The models estimate rapport as seen by observers. They do not measure what a person felt, and should not be the sole basis for judging or making decisions about anyone.</li>
+          <li>The data come from one store and Japanese conversations. A person operated the robot, so the ratings may partly reflect the operator’s social skills.</li>
+          <li>The sample is small, 97 cases, and the analyses by group size and length rest on even fewer. They are exploratory.</li>
+          <li>The language models and the other models differ in input and setup, so these results do not show that language models are better in general.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="materials">
+        <h2 id="materials">Paper and materials</h2>
+        <ul>
+          <li><span class="icon" data-icon="acm" aria-hidden="true"></span><span><a href="https://doi.org/10.1145/3776574.3831184">Paper on the ACM Digital Library</a> — ICMI ’26, Napoli, Italy, October 5–9, 2026. Licensed under CC BY 4.0.</span></li>
+          <li><img class="icon" src="/assets/arxiv-icon.svg" alt="" width="16" height="16"><span><a href="https://arxiv.org/abs/2608.18401">Preprint on arXiv</a></span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261221#dataset"></use></svg><span><a href="https://research.cyberagent.ai/escort-ai-dataset/">EscortAI Dataset</a> — overview by CyberAgent AI Lab.</span></li>
+          <li><span class="icon" data-icon="publications" aria-hidden="true"></span><span><a href="/hai2026.html">Related paper: User Closing Behavior and Rapport in Real-World HRI (HAI 2026)</a></span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261221#lab"></use></svg><span><a href="https://www.jaist.ac.jp/~okada-s/">Okada Laboratory, JAIST</a>; <a href="https://research.cyberagent.ai/">CyberAgent AI Lab</a></span></li>
+        </ul>
+        <div class="citation-title">
+          <h3 id="cite">Cite this paper</h3>
+          <button type="button" data-copy="bibtex" hidden><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261221#copy"></use></svg><span aria-live="polite">Copy BibTeX</span></button>
+        </div>
+        <pre id="bibtex">@inproceedings{sakuramoto2026rapport,
   author    = {Sakuramoto, Akihiro and Hayashi, Takato and Miyoshi, Ryo and Okafuji, Yuki and Okada, Shogo},
   title     = {Multimodal Rapport Estimation in Real-World HRI},
   booktitle = {Proceedings of the 28th International Conference on Multimodal Interaction},
@@ -106,22 +257,15 @@ permalink: /icmi2026.html
   publisher = {ACM},
   doi       = {10.1145/3776574.3831184}
 }</pre>
-      </section>
-      <section aria-labelledby="related">
-        <h2 id="related">Research groups &amp; related links</h2>
-        <ul>
-          <li><a href="https://www.jaist.ac.jp/~okada-s/">Okada Laboratory · JAIST</a><br>
-            <span lang="ja">岡田研究室（社会的信号処理・マルチモーダルインタラクション研究室）</span></li>
-          <li><a href="https://research.cyberagent.ai/">CyberAgent AI Lab</a><br>
-            <span lang="ja">サイバーエージェント AI Lab</span></li>
-        </ul>
+        <p class="note" style="margin-top:1rem">This work was partially supported by JSPS KAKENHI (No. 26K03016) and JST CREST (No. JPMJCR2563).</p>
       </section>
     </article>
   </main>
   <footer>
     <a href="/index-en.html#contact"><span class="icon" data-icon="mail" aria-hidden="true"></span>Contact Akihiro Sakuramoto</a>
-    <span>Updated 9 October 2026</span>
+    <span>Updated 25 December 2026</span>
   </footer>
-  <script src="/copy-bibtex.js?v=20261221"></script>
+  <script src="/copy-bibtex.js?v=20261225"></script>
+  <script src="/film.js?v=20261225"></script>
 </body>
 </html>

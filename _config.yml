@@ -1,0 +1,4 @@
+# GitHub Pages で公開しないもの。
+exclude:
+  - 編集ガイド.md
+  - tools

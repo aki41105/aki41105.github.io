@@ -5,7 +5,7 @@ permalink: /site.css
 /* 英数・かなと、ホーム・解説・写真ページで使う文字を収録。 */
 @font-face {
   font-family: "Yusei Magic";
-  src: url("/assets/fonts/yusei-magic.woff") format("woff");
+  src: url("/assets/fonts/yusei-magic.woff?v=20261225") format("woff");
   font-display: swap;
 }
 

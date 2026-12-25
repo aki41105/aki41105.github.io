@@ -1,0 +1,272 @@
+---
+layout: null
+permalink: /icmi2026-ja.html
+---
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ラポールのマルチモーダル推定（ICMI 2026）｜櫻本晃弘</title>
+  <meta name="description" content="お店でのロボットとの会話の「ラポール」を、言葉・声・映像から AI で推定した、ICMI 2026 の論文の解説。動画と図で紹介します。">
+  <link rel="canonical" href="https://aki41105.github.io/icmi2026-ja.html">
+  <link rel="alternate" hreflang="ja" href="https://aki41105.github.io/icmi2026-ja.html">
+  <link rel="alternate" hreflang="en" href="https://aki41105.github.io/icmi2026.html">
+  <meta property="og:title" content="ロボットとの会話がうまくいったか、AI で推定できる？（ICMI 2026）">
+  <meta property="og:description" content="お店でのロボットとの会話の「ラポール」を、言葉・声・映像から AI で推定した、ICMI 2026 の論文の解説。動画と図で紹介します。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aki41105.github.io/icmi2026-ja.html">
+  <meta property="og:image" content="https://aki41105.github.io/assets/og/icmi2026-ja.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ICMI 2026。言葉に、声と映像を足すと、ラポールをよりよく推定できた。人の評定との一致（CCC）は0.580から0.656。お店で3人がロボットと話す絵。">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#67412c">
+  <link rel="icon" href="/assets/favicon-32x32.png" type="image/png">
+  <link rel="stylesheet" href="/site.css?v=20261225-1">
+  <link rel="stylesheet" href="/classical.css?v=20261225-1">
+</head>
+<body class="research-page">
+  <header class="top">
+    <div class="top-in">
+      <a class="home" href="/"><img src="/assets/mamekon-wave.webp" width="150" height="158" alt="櫻本晃弘のホーム"></a>
+      <nav aria-label="このページの項目">
+        <a href="#overview"><span class="icon" data-icon="news" aria-hidden="true"></span>あらまし</a>
+        <a href="#method"><span class="icon" data-icon="project" aria-hidden="true"></span>方法</a>
+        <a href="#results"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261221#chart"></use></svg>結果</a>
+        <a href="#materials"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261221#doc"></use></svg>資料・引用</a>
+        <a class="all-papers" href="/#publications"><span class="icon" data-icon="publications" aria-hidden="true"></span>論文一覧</a>
+        <a href="/icmi2026.html" lang="en" hreflang="en"><span class="icon" data-icon="globe" aria-hidden="true"></span>English</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <article aria-labelledby="paper-title">
+      <header class="research-hero">
+        <p class="research-eyebrow">ICMI 2026 · 研究論文</p>
+        <p class="finding"><span>言葉に、声と映像を足すと、</span><span>人とロボットの<em>ラポールを</em></span><span><em>よりよく推定できた。</em></span></p>
+        <p class="lead">お店でロボットと話した97人について、第三者が評定した「ラポール」（関係の質）を、AI で推定しました。言葉を読む言語モデルと、声・映像のモデルの推定値を平均する方法が、調べた中でいちばん評定に近くなりました。</p>
+        <h1 id="paper-title" lang="en">Multimodal Rapport Estimation in <span class="phrase">Real-World</span> HRI</h1>
+        <p class="note">（題の日本語訳）実環境の人とロボットの対話における、ラポールのマルチモーダル推定</p>
+        <p class="research-authors"><span><strong>Akihiro Sakuramoto</strong><sup>1</sup>,</span> <span>Takato Hayashi<sup>1</sup>,</span>
+          <span>Ryo Miyoshi<sup>2,3</sup>,</span> <span>Yuki Okafuji<sup>2,3</sup>,</span> <span>Shogo Okada<sup>1</sup></span></p>
+        <p class="research-affiliations"><span><sup>1</sup> 北陸先端科学技術大学院大学（JAIST）</span>
+          <span><sup>2</sup> サイバーエージェント</span> &nbsp; <span><sup>3</sup> 大阪大学</span></p>
+        <div class="research-actions" role="group" aria-label="論文と資料">
+          <a href="https://doi.org/10.1145/3776574.3831184"><span class="icon" data-icon="acm" aria-hidden="true"></span>論文（ACM）</a>
+          <a href="https://arxiv.org/abs/2608.18401"><img class="icon" src="/assets/arxiv-icon.svg" alt="" width="16" height="16">arXiv</a>
+          <a href="#cite"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261221#quote"></use></svg>引用する</a>
+        </div>
+      </header>
+      <div class="film" id="film">
+        <figure>
+        <div class="screen"><video controls playsinline preload="metadata" width="1920" height="1080" poster="/assets/research/video/icmi2026-ja.webp" aria-label="ICMI 2026 の論文の解説動画" data-play="動画を再生する（67秒・音なし）">
+          <source src="/assets/research/video/icmi2026-ja.mp4" type="video/mp4">
+          <a href="/assets/research/video/icmi2026-ja.mp4">動画を開く</a>
+        </video></div>
+        <figcaption>67秒の動画（音声なし・字幕つき）。研究を説明するために描いた絵で、参加者の映像ではありません。ロボットの見た目も実物とは違います。人物と背景の絵は、画像生成 AI で作りました。</figcaption>
+        </figure>
+        <details>
+          <summary>動画の内容を文章で読む</summary>
+          <ol>
+            <li>お店では、話す人の数も、会話の長さも、そのたびに違います。ドラッグストアの62セッション、97人を分析しました。会話の長さは、12秒から227秒までありました。</li>
+            <li>対話の動画を見た3人が、一人ひとりのラポール（対人的なつながりと、息の合ったやりとり）を8項目・1〜5点で評定しました。この点数を、AI がどこまで推定できるかを調べました。</li>
+            <li>言葉は、追加の学習をしていない言語モデル（Gemini 2.5 Flash）に推定させました。声は HuBERT、映像は V-JEPA を使ったモデルに推定させました。そして、別々に出した推定値を平均しました。</li>
+            <li>評定との一致（CCC）は、映像だけで0.310、声だけで0.460、言葉だけで0.580。3つを平均すると0.656で、調べた組み合わせの中でいちばん高い値でした。</li>
+            <li>人数が増えると、声や映像からの推定は評定との一致が下がり、言葉を読む言語モデルは3人でも一致が高いままでした。ただし、3人での会話は13人分だけです。</li>
+            <li>推定しているのは、第三者から見たラポールで、本人の気持ちそのものではありません。</li>
+            <li>声や映像には、言葉を読む言語モデルだけではとらえられない手がかりがありました。</li>
+          </ol>
+        </details>
+      </div>
+
+      <section aria-labelledby="overview">
+        <h2 id="overview">この研究のあらまし</h2>
+        <ul class="cards">
+          <li class="card"><h3>何を調べた？</h3><p>お店で話した人とロボットの関係が、第三者にはどれくらい良く見えたか。それを、会話の記録から AI で推定できるかを調べました。</p></li>
+          <li class="card"><h3>何が分かった？</h3><p>言葉・声・映像のどれか1つだけを使うなら、言葉を読む言語モデルが、評定といちばんよく一致しました。声と映像のモデルを足すと、一致はさらに高くなりました。</p></li>
+          <li class="card"><h3>何に役立つ？</h3><p>お店では、会話のたびにアンケートを取ることはできません。会話の質を自動で推定できれば、ロボットの話し方を見直す手がかりになります。</p></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="rapport">
+        <h2 id="rapport"><span class="phrase">ラポールを、</span><span class="phrase">第三者が点数にする</span></h2>
+        <div class="side">
+          <img src="/assets/research/icmi2026-annotators.webp" width="1000" height="654" loading="lazy" alt="3人が机に並んで、動画を見ながら評定用紙に記入している絵。">
+          <div>
+            <p>ラポールとは、対話する人どうしの間に生まれる、関係の質のことです。この研究では、その人がロボットに対してどれくらいラポールを感じているように見えるかを、訓練を受けた3人が動画を見て評定しました。</p>
+            <p>お店での会話は、実験室での会話とは違います。お客さんは、好きなときに来て、好きなときに立ち去ります。何人で話すかも、そのたびに違います。分析した会話は、1〜3人、12〜227秒（中央値は40秒）でした。</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="method">
+        <h2 id="method"><span class="phrase">言葉・声・映像を、</span><span class="phrase">別々に推定して平均する</span></h2>
+        <ul class="cards streams">
+          <li class="card c-words">
+            <img src="/assets/research/icmi2026-words.webp" width="260" height="185" loading="lazy" alt="">
+            <h3>言葉 → <span class="phrase">Gemini 2.5 Flash</span></h3>
+            <p>大規模言語モデルが会話の書き起こしを読み、人と同じ8項目に点をつけます。この課題のための学習はしていません。</p>
+            <p class="weight">重み 1/2</p>
+          </li>
+          <li class="card c-voice">
+            <img src="/assets/research/icmi2026-voice.webp" width="220" height="256" loading="lazy" alt="">
+            <h3>声 → <span class="phrase">HuBERT</span></h3>
+            <p>学習済みの音声モデルで声の特徴を取り出し、そこからラポールの点数を当てる小さなモデルを学習させます。</p>
+            <p class="weight">重み 1/4</p>
+          </li>
+          <li class="card c-video">
+            <img src="/assets/research/icmi2026-video.webp" width="220" height="258" loading="lazy" alt="">
+            <h3>映像 → <span class="phrase">V-JEPA</span></h3>
+            <p>学習済みの映像モデルで映像の特徴を取り出し、同じように小さなモデルを学習させます。</p>
+            <p class="weight">重み 1/4</p>
+          </li>
+        </ul>
+        <p class="merge">3つの推定値を平均して、最後の推定値にします。声と映像の組と、言葉とを、半分ずつの重みで混ぜています。</p>
+      </section>
+
+      <section aria-labelledby="results">
+        <h2 id="results"><span class="phrase">組み合わせると、</span><span class="phrase">人の評定にいちばん近い</span></h2>
+        <div class="chart">
+          <p>評定との一致（CCC） <small>1なら完全に一致、0なら一致なし</small></p>
+          <ul class="bars">
+            <li class="c-video"><span>映像だけ<small>V-JEPA</small></span><div class="bar"><i style="--v:0.31"></i><b>0.310</b></div></li>
+            <li class="c-voice"><span>声だけ<small>HuBERT</small></span><div class="bar"><i style="--v:0.46"></i><b>0.460</b></div></li>
+            <li class="c-words"><span>言葉だけ<small>Gemini 2.5 Flash</small></span><div class="bar"><i style="--v:0.58"></i><b>0.580</b></div></li>
+            <li class="c-one"><span>3つを1つのモデルに渡す<small>Gemini 2.5 Flash</small></span><div class="bar"><i style="--v:0.618"></i><b>0.618</b></div></li>
+            <li class="c-all"><span>別々に推定して平均<small>Gemini + HuBERT + V-JEPA</small></span><div class="bar"><i style="--v:0.656"></i><b>0.656</b></div></li>
+          </ul>
+        </div>
+        <p style="margin-top:1.5rem">言葉だけを読む言語モデルでも、0.580まで届きました。言葉・声・映像をまとめて同じ言語モデルに渡すと0.618、別々のモデルで推定して平均すると0.656でした。</p>
+        <p>声と映像のモデルは、単独では言語モデルに届きません。それでも、言葉の推定だけでは説明できない部分をとらえていました（偏相関 r = .359、決定係数 R² の増分 = .072）。実際に、足すと推定がよくなりました。</p>
+        <details>
+          <summary>すべての条件の数字を見る</summary>
+          <div class="scroll" tabindex="0" role="region" aria-labelledby="t-all">
+            <table class="num">
+              <caption id="t-all">MAE は誤差の平均（小さいほどよい）、PCC は相関、CCC は一致（大きいほどよい）。ST5 は、文章用の学習済みモデル（Sentence-T5）。</caption>
+              <thead><tr><th scope="col">モデル</th><th scope="col" style="text-align:left">使う情報</th><th scope="col">MAE</th><th scope="col">PCC</th><th scope="col">CCC</th></tr></thead>
+              <tbody>
+              <tr class="group"><th scope="rowgroup" colspan="5">基準</th></tr>
+              <tr><th scope="row">Random baseline</th><td style="text-align:left">–</td><td>0.901</td><td>−0.004</td><td>−0.005</td></tr>
+              </tbody>
+              <tbody>
+              <tr class="group"><th scope="rowgroup" colspan="5">言語モデル（追加の学習なし）</th></tr>
+              <tr><th scope="row">GPT-5.4</th><td style="text-align:left">言葉</td><td>0.617</td><td>0.644</td><td>0.555</td></tr>
+              <tr><th scope="row">Claude Sonnet 4.6</th><td style="text-align:left">言葉</td><td>0.741</td><td>0.619</td><td>0.477</td></tr>
+              <tr><th scope="row">Gemini 2.5 Flash</th><td style="text-align:left">言葉</td><td>0.634</td><td>0.665</td><td>0.580</td></tr>
+              <tr><th scope="row">Gemini 2.5 Flash</th><td style="text-align:left">言葉＋声</td><td>0.592</td><td>0.602</td><td>0.550</td></tr>
+              <tr><th scope="row">Gemini 2.5 Flash</th><td style="text-align:left">言葉＋声＋映像</td><td>0.549</td><td>0.625</td><td>0.618</td></tr>
+              </tbody>
+              <tbody>
+              <tr class="group"><th scope="rowgroup" colspan="5">特徴量から学習したモデル</th></tr>
+              <tr><th scope="row">ST5</th><td style="text-align:left">言葉</td><td>0.633</td><td>0.327</td><td>0.281</td></tr>
+              <tr><th scope="row">HuBERT</th><td style="text-align:left">声</td><td>0.616</td><td>0.464</td><td>0.460</td></tr>
+              <tr><th scope="row"><span class="phrase">V-JEPA</span></th><td style="text-align:left">映像</td><td>0.666</td><td>0.331</td><td>0.310</td></tr>
+              <tr><th scope="row">ST5 + HuBERT</th><td style="text-align:left">言葉＋声</td><td>0.565</td><td>0.514</td><td>0.444</td></tr>
+              <tr><th scope="row">ST5 + <span class="phrase">V-JEPA</span></th><td style="text-align:left">言葉＋映像</td><td>0.603</td><td>0.443</td><td>0.341</td></tr>
+              <tr><th scope="row">HuBERT + <span class="phrase">V-JEPA</span></th><td style="text-align:left">声＋映像</td><td>0.542</td><td>0.526</td><td>0.465</td></tr>
+              <tr><th scope="row">ST5 + HuBERT + <span class="phrase">V-JEPA</span></th><td style="text-align:left">言葉＋声＋映像</td><td>0.540</td><td>0.567</td><td>0.444</td></tr>
+              </tbody>
+              <tbody>
+              <tr class="group"><th scope="rowgroup" colspan="5">Gemini（言葉）との平均</th></tr>
+              <tr><th scope="row">+ HuBERT</th><td style="text-align:left">言葉＋声</td><td>0.507</td><td>0.660</td><td>0.629</td></tr>
+              <tr><th scope="row">+ <span class="phrase">V-JEPA</span></th><td style="text-align:left">言葉＋映像</td><td>0.490</td><td>0.712</td><td>0.632</td></tr>
+              <tr class="best"><th scope="row">+ HuBERT + <span class="phrase">V-JEPA</span></th><td style="text-align:left">言葉＋声＋映像</td><td>0.471</td><td>0.717</td><td>0.656</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <h3 id="group"><span class="phrase">人数が増えると、</span><span class="phrase">声と映像からの推定は</span><span class="phrase">難しくなった</span></h3>
+        <p>いっしょに話す人が増えると、声と映像のモデルは、評定との一致が下がりました。言葉を読む言語モデル（Gemini）は、3人の会話でも一致が高いままでした。ただし、3人の会話は13人分しかないので、もっと多くのデータで確かめる必要があります。</p>
+        <div class="chart">
+          <p>人数ごとの、評定との一致（CCC） <small>論文の図4の値（小数第2位まで）</small></p>
+          <svg viewBox="0 0 400 292" role="img" aria-label="1人・2人・3人の順に、言葉（Gemini）は0.59・0.53・0.72、声は0.52・0.46・0.20、映像は0.50・0.29・0.04。">
+            <path d="M38 236H290" stroke="#cbbda6"/><text x="32" y="241" text-anchor="end" font-size="13" style="fill:#485a70">0.0</text>
+            <path d="M38 184H290" stroke="#cbbda6"/><text x="32" y="189" text-anchor="end" font-size="13" style="fill:#485a70">0.2</text>
+            <path d="M38 132H290" stroke="#cbbda6"/><text x="32" y="137" text-anchor="end" font-size="13" style="fill:#485a70">0.4</text>
+            <path d="M38 80H290" stroke="#cbbda6"/><text x="32" y="85" text-anchor="end" font-size="13" style="fill:#485a70">0.6</text>
+            <path d="M38 28H290" stroke="#cbbda6"/><text x="32" y="33" text-anchor="end" font-size="13" style="fill:#485a70">0.8</text>
+            <text x="62" y="262" text-anchor="middle" font-size="16">1人</text><text x="62" y="282" text-anchor="middle" font-size="13" style="fill:#485a70">28人分</text>
+            <text x="168" y="262" text-anchor="middle" font-size="16">2人</text><text x="168" y="282" text-anchor="middle" font-size="13" style="fill:#485a70">56人分</text>
+            <text x="274" y="262" text-anchor="middle" font-size="16">3人</text><text x="274" y="282" text-anchor="middle" font-size="13" style="fill:#485a70">13人分</text>
+            <path d="M62 82.6L168 98.2L274 48.8" fill="none" stroke="#1f6296" stroke-width="4" stroke-linejoin="round"/><circle cx="62" cy="82.6" r="6" fill="#fffaf0" stroke="#1f6296" stroke-width="3.5"/><circle cx="168" cy="98.2" r="6" fill="#fffaf0" stroke="#1f6296" stroke-width="3.5"/><circle cx="274" cy="48.8" r="6" fill="#fffaf0" stroke="#1f6296" stroke-width="3.5"/><text x="287" y="54.8" font-size="17" style="fill:#1f6296">言葉 0.72</text>
+            <path d="M62 100.8L168 116.4L274 184.0" fill="none" stroke="#2f7a5b" stroke-width="4" stroke-linejoin="round"/><circle cx="62" cy="100.8" r="6" fill="#fffaf0" stroke="#2f7a5b" stroke-width="3.5"/><circle cx="168" cy="116.4" r="6" fill="#fffaf0" stroke="#2f7a5b" stroke-width="3.5"/><circle cx="274" cy="184.0" r="6" fill="#fffaf0" stroke="#2f7a5b" stroke-width="3.5"/><text x="287" y="190.0" font-size="17" style="fill:#2f7a5b">声 0.20</text>
+            <path d="M62 106.0L168 160.6L274 225.6" fill="none" stroke="#9c5608" stroke-width="4" stroke-linejoin="round"/><circle cx="62" cy="106.0" r="6" fill="#fffaf0" stroke="#9c5608" stroke-width="3.5"/><circle cx="168" cy="160.6" r="6" fill="#fffaf0" stroke="#9c5608" stroke-width="3.5"/><circle cx="274" cy="225.6" r="6" fill="#fffaf0" stroke="#9c5608" stroke-width="3.5"/><text x="287" y="231.6" font-size="17" style="fill:#9c5608">映像 0.04</text>
+          </svg>
+        </div>
+        <details>
+          <summary>人数と会話の長さごとの数字を見る</summary>
+          <div class="scroll" tabindex="0" role="region" aria-labelledby="t-by">
+            <table class="num even">
+              <caption id="t-by">条件ごとの CCC。人数ごとの値は論文の図4（小数第2位まで）、長さごとの値は本文から。</caption>
+              <thead><tr><th scope="col">モデル</th><th scope="col">1人</th><th scope="col">2人</th><th scope="col">3人</th><th scope="col">40秒<wbr>以下</th><th scope="col">40秒<wbr>より長い</th></tr></thead>
+              <tbody>
+              <tr><th scope="row">Gemini 2.5 Flash<span class="phrase">（言葉）</span></th><td>.59</td><td>.53</td><td>.72</td><td>.563</td><td>.551</td></tr>
+              <tr><th scope="row">ST5（言葉）</th><td>.01</td><td>.38</td><td>.24</td><td>.168</td><td>.411</td></tr>
+              <tr><th scope="row">HuBERT（声）</th><td>.52</td><td>.46</td><td>.20</td><td>.463</td><td>.420</td></tr>
+              <tr><th scope="row">V-JEPA（映像）</th><td>.50</td><td>.29</td><td>.04</td><td>.330</td><td>.295</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+
+      <section aria-labelledby="data">
+        <h2 id="data">データと確かめ方</h2>
+        <table class="facts">
+          <tbody>
+            <tr><th scope="row">場所</th><td>日本のドラッグストア。卓上ロボット Sota が、店の案内と雑談をしました。ロボットは、人が遠隔で操作していました（Wizard-of-Oz）。</td></tr>
+            <tr><th scope="row">収録</th><td>6日間・32時間で131セッション。所属機関の倫理審査の承認を得て集めました。</td></tr>
+            <tr><th scope="row">分析の対象</th><td>62セッション・97人。4人以上の組、未就学の子どもがいる組、発話が2回より少ない組と、使える発話がなかった4人を除きました。</td></tr>
+            <tr><th scope="row">評定</th><td>訓練を受けた第三者3人が、短縮版 CCR 尺度の8項目を1〜5点で評定。3人の評定はよく一致しました（ICC = .85）。スコアの平均は3.72点です。</td></tr>
+            <tr><th scope="row">モデルの確かめ方</th><td>学習させたモデルは、データを30に分け、学習に使っていない人のデータで確かめました。同じセッションの人が、学習用とテスト用に分かれないようにしています。</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section aria-labelledby="limits">
+        <h2 id="limits">気をつけること</h2>
+        <ul class="points">
+          <li>推定しているのは、第三者から見たラポールです。本人の気持ちや満足を測るものではありません。人を評価したり、何かを決めたりする、ただ1つの根拠にしてはいけません。</li>
+          <li>1つの店の、日本語の会話だけを調べました。ロボットは人が操作していたので、評定には、操作した人の会話のうまさも表れている可能性があります。</li>
+          <li>97人という小さなデータの結果です。人数や長さで分けた分析は、さらに少ない人数で見ているので、探索的なものです。</li>
+          <li>言語モデルとほかのモデルは、入力も動かし方も同じではありません。この結果だけで、言語モデルのほうが優れているとは言えません。</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="materials">
+        <h2 id="materials">論文と資料</h2>
+        <ul>
+          <li><span class="icon" data-icon="acm" aria-hidden="true"></span><span><a href="https://doi.org/10.1145/3776574.3831184">論文（ACM Digital Library）</a> — ICMI ’26、2026年10月5〜9日、イタリア・ナポリ。ライセンスは CC BY 4.0。</span></li>
+          <li><img class="icon" src="/assets/arxiv-icon.svg" alt="" width="16" height="16"><span><a href="https://arxiv.org/abs/2608.18401">プレプリント（arXiv）</a></span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261221#dataset"></use></svg><span><a href="https://research.cyberagent.ai/escort-ai-dataset/">EscortAI Dataset</a> — CyberAgent AI Lab によるデータセットの紹介。</span></li>
+          <li><span class="icon" data-icon="publications" aria-hidden="true"></span><span><a href="/hai2026-ja.html">関連する論文の解説：会話の終わり方とラポール（HAI 2026）</a></span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261221#lab"></use></svg><span><a href="https://www.jaist.ac.jp/~okada-s/">岡田研究室（JAIST）</a>、<a href="https://research.cyberagent.ai/">CyberAgent AI Lab</a></span></li>
+        </ul>
+        <div class="citation-title">
+          <h3 id="cite">この論文を引用する</h3>
+          <button type="button" data-copy="bibtex" hidden><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261221#copy"></use></svg><span aria-live="polite">BibTeX をコピー</span></button>
+        </div>
+        <pre id="bibtex">@inproceedings{sakuramoto2026rapport,
+  author    = {Sakuramoto, Akihiro and Hayashi, Takato and Miyoshi, Ryo and Okafuji, Yuki and Okada, Shogo},
+  title     = {Multimodal Rapport Estimation in Real-World HRI},
+  booktitle = {Proceedings of the 28th International Conference on Multimodal Interaction},
+  series    = {ICMI '26},
+  year      = {2026},
+  address   = {Napoli, Italy},
+  publisher = {ACM},
+  doi       = {10.1145/3776574.3831184}
+}</pre>
+        <p class="note" style="margin-top:1rem">この研究の一部は、JSPS 科研費 26K03016 と JST CREST JPMJCR2563 の助成を受けました。</p>
+      </section>
+    </article>
+  </main>
+  <footer>
+    <a href="/#contact"><span class="icon" data-icon="mail" aria-hidden="true"></span>櫻本晃弘に連絡する</a>
+    <span>2026年12月25日更新</span>
+  </footer>
+  <script src="/copy-bibtex.js?v=20261225"></script>
+  <script src="/film.js?v=20261225"></script>
+</body>
+</html>
